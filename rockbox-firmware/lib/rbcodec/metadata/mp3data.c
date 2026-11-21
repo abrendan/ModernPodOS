@@ -684,8 +684,8 @@ int count_mp3_frames(int fd,  int startpos,  int filesize,
     }
 }
 
-#ifdef PODTHINGS_OS
-static const char cooltext[] = "PodThings OS";
+#ifdef MODERNPOD_OS
+static const char cooltext[] = "ModernPod OS";
 #else
 static const char cooltext[] = "Rockbox - rocks your box";
 #endif

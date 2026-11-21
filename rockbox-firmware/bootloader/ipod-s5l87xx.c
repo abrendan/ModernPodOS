@@ -43,7 +43,7 @@
 #include "rb-loader.h"
 #include "loader_strerror.h"
 #if defined(IPOD_6G) || defined(IPOD_NANO3G)
-#include "podthings_boot.h"
+#include "modernpod_boot.h"
 #endif
 #include "version.h"
 #include "powermgmt.h"
@@ -1042,13 +1042,13 @@ void main(void)
 
     verbose = true;
 
-#ifdef PODTHINGS_OS
-    podthings_boot_splash();
-    printf("PodThings OS boot loader");
+#ifdef MODERNPOD_OS
+    modernpod_boot_splash();
+    printf("ModernPod OS boot loader");
 #else
     printf("Rockbox boot loader");
 #endif
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     printf("Version: %s - based on Rockbox", rbversion);
 #else
     printf("Version: %s", rbversion);
@@ -1122,9 +1122,9 @@ void main(void)
         filesystem_init();
 
         /* We wait until HDD spins up to check for hold button */
-        /* PodThings selects Hold after mounting, together with the saved
+        /* ModernPod selects Hold after mounting, together with the saved
          * default. Do not launch Apple here before reading that preference. */
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
         if (button_hold()) {
 #ifdef SYSCFG_MAX_ENTRIES
             bool lba48 = false;
@@ -1187,7 +1187,7 @@ void main(void)
 
     rc = disk_mount_all();
     if (rc <= 0) {
-#if !defined(PODTHINGS_OS) || defined(NAND_CHECK)
+#if !defined(MODERNPOD_OS) || defined(NAND_CHECK)
         /* Keep detailed disk geometry in the diagnostic loader. The normal
          * loader retains the error/recovery path within its fixed IRAM limit. */
 #ifdef STORAGE_GET_INFO
@@ -1221,11 +1221,11 @@ void main(void)
 
 #if defined(IPOD_6G) || defined(IPOD_NANO3G)
     /* This path needs the mounted filesystem, unlike button-selected OF. */
-    int official_once = podthings_consume_official_boot();
-    int rockbox_once = podthings_consume_rockbox_boot();
-    int disk_once = podthings_consume_disk_boot();
-    int preference = podthings_boot_default();
-    int boot_target = podthings_boot_resolve_disk(preference, button_hold(),
+    int official_once = modernpod_consume_official_boot();
+    int rockbox_once = modernpod_consume_rockbox_boot();
+    int disk_once = modernpod_consume_disk_boot();
+    int preference = modernpod_boot_default();
+    int boot_target = modernpod_boot_resolve_disk(preference, button_hold(),
                                              official_once, rockbox_once, disk_once);
     if (official_once < 0 || rockbox_once < 0 || disk_once < 0) {
         /* No protocol/timeout diagnostics during normal boot. Keep a useful
@@ -1233,15 +1233,15 @@ void main(void)
         printf("Boot request rejected");
         sleep(HZ);
     }
-    if (boot_target == PODTHINGS_BOOT_DISK) {
+    if (boot_target == MODERNPOD_BOOT_DISK) {
         /* Consume requests left by older firmware, but never impersonate
          * Apple Disk Mode using our native USB service. No verified software
          * selector for Apple's ONB is available on these models. */
         printf("Apple Disk Mode unavailable");
         sleep(HZ);
-        goto load_podthings;
+        goto load_modernpod;
     }
-    if (boot_target == PODTHINGS_BOOT_APPLE) {
+    if (boot_target == MODERNPOD_BOOT_APPLE) {
 #ifdef SYSCFG_MAX_ENTRIES
         /* Preserve the original hold-switch path's LBA28/LBA48 safeguard.
          * This menu action never implicitly applies its LEFT override. */
@@ -1249,7 +1249,7 @@ void main(void)
         struct SysCfg syscfg;
         if (syscfg_read(&syscfg) == -1) {
             printf("Apple disk error");
-            goto load_podthings;
+            goto load_modernpod;
         }
         size_t count = MIN(syscfg.header.num_entries, SYSCFG_MAX_ENTRIES);
         for (size_t i = 0; i < count; i++) {
@@ -1264,7 +1264,7 @@ void main(void)
         storage_get_info(0, &sinfo);
         if (sinfo.num_sectors >= (1 << 28) && !lba48) {
             printf("OF: no LBA48");
-            goto load_podthings;
+            goto load_modernpod;
         }
 #endif
         printf("Starting Apple...");
@@ -1274,22 +1274,22 @@ void main(void)
 #endif
         rc = kernel_launch_onb();
         printf("Load OF error: %d", rc);
-        /* A missing Apple image must not remove the PodThings recovery path. */
-        goto load_podthings;
+        /* A missing Apple image must not remove the ModernPod recovery path. */
+        goto load_modernpod;
     }
 #endif
 
-load_podthings:
+load_modernpod:
     printf("Loading " BOOT_OS_NAME "...");
     unsigned char *loadbuffer = (unsigned char *)DRAM_ORIG;
 #if defined(IPOD_6G) || defined(IPOD_NANO3G)
-    if (boot_target == PODTHINGS_BOOT_ROCKBOX)
+    if (boot_target == MODERNPOD_BOOT_ROCKBOX)
     {
         printf("Rockbox...");
         rc = load_firmware(loadbuffer, "/.rockbox/rockbox.ipod", MAX_LOADSIZE);
         if (rc > EFILE_EMPTY)
             goto firmware_loaded;
-        printf("Trying PodThings OS");
+        printf("Trying ModernPod OS");
     }
 #endif
     rc = load_firmware(loadbuffer, BOOTFILE, MAX_LOADSIZE);

@@ -22,7 +22,7 @@ class NativeOpenErrors(unittest.TestCase):
 #include <fcntl.h>
 #include <unistd.h>
 #include <string.h>
-#include "podthings_boot.h"
+#include "modernpod_boot.h"
 #define DEBUGF(...) ((void)0)
 #define MAX_OPEN_FILES 2
 #define MAX_DIRECTORY_SIZE 65536
@@ -94,26 +94,26 @@ static int rbfs_close(int fildes);
         code += close.replace("int rbfs_close(", "static int rbfs_close(")
         code += function(source, "static int open_internal_inner2(")
         code += function(source, "static int open_internal_inner1(")
-        protocol = (ROOT / "rockbox-firmware/firmware/common/podthings_boot.c").read_text()
+        protocol = (ROOT / "rockbox-firmware/firmware/common/modernpod_boot.c").read_text()
         code += """
 #define open(path, flags) open_internal_inner1(path, flags, 0)
 #define close rbfs_close
 static bool cancel_request(const char *path) { (void)path; return true; }
 """
         code += function(protocol, "static int consume_request(")
-        code += function(protocol, "int podthings_boot_select(")
-        code += function(protocol, "int podthings_boot_resolve_disk(")
-        code += function(protocol, "int podthings_boot_resolve(")
+        code += function(protocol, "int modernpod_boot_select(")
+        code += function(protocol, "int modernpod_boot_resolve_disk(")
+        code += function(protocol, "int modernpod_boot_resolve(")
         code += r"""
 int main(void)
 {
     scenario=0; errno=0;
-    assert(open_internal_inner1("/.podthingsloader/boot-official-once",O_RDONLY,0)<0);
+    assert(open_internal_inner1("/.modernpodloader/boot-official-once",O_RDONLY,0)<0);
     /* Before the fix, the duplicate descriptor close overwrites ENOENT with
        EBADF. The boot policy then vetoes defaults, Hold AND one-time boots. */
     assert(cleanup_count>=1);
     assert(errno==ENOENT);
-    assert(open_internal_inner1("/.podthingsloader/boot-rockbox-once",O_RDONLY,0)<0);
+    assert(open_internal_inner1("/.modernpodloader/boot-rockbox-once",O_RDONLY,0)<0);
     assert(errno==ENOENT);
     int apple_once=consume_request("boot-official-once","apple",5);
     int rockbox_once=consume_request("boot-rockbox-once","rockbox",7);
@@ -122,18 +122,18 @@ int main(void)
     /* Absent requests must not override any preference or Hold selection. */
     for (int target=0; target<3; target++)
     {
-        assert(podthings_boot_resolve(target,false,apple_once,rockbox_once)==target);
-        assert(podthings_boot_resolve(target,true,apple_once,rockbox_once)==
-               (target==PODTHINGS_BOOT_OS ? PODTHINGS_BOOT_APPLE : PODTHINGS_BOOT_OS));
-        assert(podthings_boot_resolve_disk(target,false,apple_once,rockbox_once,
+        assert(modernpod_boot_resolve(target,false,apple_once,rockbox_once)==target);
+        assert(modernpod_boot_resolve(target,true,apple_once,rockbox_once)==
+               (target==MODERNPOD_BOOT_OS ? MODERNPOD_BOOT_APPLE : MODERNPOD_BOOT_OS));
+        assert(modernpod_boot_resolve_disk(target,false,apple_once,rockbox_once,
                                            disk_once)==target);
-        assert(podthings_boot_resolve_disk(target,true,apple_once,rockbox_once,
+        assert(modernpod_boot_resolve_disk(target,true,apple_once,rockbox_once,
                                            disk_once)==
-               (target==PODTHINGS_BOOT_OS ? PODTHINGS_BOOT_APPLE : PODTHINGS_BOOT_OS));
+               (target==MODERNPOD_BOOT_OS ? MODERNPOD_BOOT_APPLE : MODERNPOD_BOOT_OS));
     }
     /* A valid one-time request plus the other absent request must also work. */
-    assert(podthings_boot_resolve(0,false,1,rockbox_once)==PODTHINGS_BOOT_APPLE);
-    assert(podthings_boot_resolve(0,false,apple_once,1)==PODTHINGS_BOOT_ROCKBOX);
+    assert(modernpod_boot_resolve(0,false,1,rockbox_once)==MODERNPOD_BOOT_APPLE);
+    assert(modernpod_boot_resolve(0,false,apple_once,1)==MODERNPOD_BOOT_ROCKBOX);
     scenario=1;
     assert(open_internal_inner1("present",O_RDONLY,0)==0);
     assert(!rbfs_close(0));

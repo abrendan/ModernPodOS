@@ -44,8 +44,8 @@ static const struct button_mapping button_context_standard[]  = {
     { ACTION_STD_PREVREPEAT,    BUTTON_SCROLL_BACK|BUTTON_REPEAT,   BUTTON_NONE },
     { ACTION_STD_NEXT,          BUTTON_SCROLL_FWD,                  BUTTON_NONE },
     { ACTION_STD_NEXTREPEAT,    BUTTON_SCROLL_FWD|BUTTON_REPEAT,    BUTTON_NONE },
-#ifdef PODTHINGS_OS
-    /* PodThings OS: wheel selects rows, Select enters, Menu goes back.
+#ifdef MODERNPOD_OS
+    /* ModernPod OS: wheel selects rows, Select enters, Menu goes back.
      * Previous/Next must not double as Back/Enter in ordinary menus. */
     { ACTION_NONE,              BUTTON_LEFT,                        BUTTON_NONE },
     { ACTION_NONE,              BUTTON_RIGHT,                       BUTTON_NONE },
@@ -73,7 +73,7 @@ static const struct button_mapping button_context_tree[]  = {
 }; /* button_context_tree */
 
 static const struct button_mapping button_context_tree_scroll_lr[]  = {
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
     { ACTION_NONE,              BUTTON_LEFT,                BUTTON_NONE },
     { ACTION_STD_CANCEL,        BUTTON_LEFT|BUTTON_REL,     BUTTON_LEFT },
     { ACTION_TREE_ROOT_INIT,    BUTTON_LEFT|BUTTON_REPEAT,  BUTTON_LEFT },
@@ -98,14 +98,14 @@ static const struct button_mapping button_context_wps[]  = {
     { ACTION_WPS_VOLDOWN,   BUTTON_SCROLL_BACK|BUTTON_REPEAT,   BUTTON_NONE },
     { ACTION_WPS_VOLUP,     BUTTON_SCROLL_FWD,                  BUTTON_NONE },
     { ACTION_WPS_VOLUP,     BUTTON_SCROLL_FWD|BUTTON_REPEAT,    BUTTON_NONE },
-#ifdef PODTHINGS_OS
-    { ACTION_WPS_PODTHINGS_SCRUB, BUTTON_SELECT|BUTTON_REL,     BUTTON_SELECT },
+#ifdef MODERNPOD_OS
+    { ACTION_WPS_MODERNPOD_SCRUB, BUTTON_SELECT|BUTTON_REL,     BUTTON_SELECT },
 #else
     { ACTION_WPS_BROWSE,    BUTTON_SELECT|BUTTON_REL,           BUTTON_SELECT },
 #endif
     { ACTION_WPS_CONTEXT,   BUTTON_SELECT|BUTTON_REPEAT,        BUTTON_SELECT },
     { ACTION_WPS_HOTKEY,        BUTTON_SELECT|BUTTON_PLAY,      BUTTON_NONE },
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     { ACTION_WPS_BROWSE,        BUTTON_MENU|BUTTON_REL,         BUTTON_MENU },
     { ACTION_WPS_MENU,          BUTTON_MENU|BUTTON_REPEAT,      BUTTON_MENU },
 #else
@@ -138,7 +138,7 @@ static const struct button_mapping button_context_yesno[]  = {
 }; /* button_context_yesno */
 
 static const struct button_mapping button_context_bmark[]  = {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     /* Keep holding Menu non-destructive; deletion uses an explicit chord. */
     { ACTION_BMS_DELETE,        BUTTON_SELECT|BUTTON_PLAY,          BUTTON_NONE },
 #else
@@ -148,7 +148,7 @@ static const struct button_mapping button_context_bmark[]  = {
 }; /* button_context_bmark */
 
 static const struct button_mapping button_context_quickscreen[]  = {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     { ACTION_NONE,         BUTTON_MENU,                    BUTTON_NONE },
     { ACTION_STD_CANCEL,   BUTTON_MENU|BUTTON_REL,         BUTTON_MENU },
     { ACTION_STD_CANCEL,   BUTTON_MENU|BUTTON_REPEAT,      BUTTON_MENU },
@@ -164,7 +164,7 @@ static const struct button_mapping button_context_quickscreen[]  = {
     { ACTION_QS_LEFT,       BUTTON_LEFT|BUTTON_REPEAT,      BUTTON_NONE },
     { ACTION_QS_RIGHT,      BUTTON_RIGHT,                   BUTTON_NONE },
     { ACTION_QS_RIGHT,      BUTTON_RIGHT|BUTTON_REPEAT,     BUTTON_NONE },
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
     { ACTION_STD_CANCEL,    BUTTON_SELECT|BUTTON_REL,       BUTTON_SELECT },
 #endif
     { ACTION_QS_VOLDOWN,   BUTTON_SCROLL_BACK,                 BUTTON_NONE },

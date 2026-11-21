@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PlaybackUpdateTests(unittest.TestCase):
     def test_smaller_metadata_and_transient_indicator_in_every_palette(self):
-        generator = runpy.run_path(str(ROOT / "scripts/generate-podthings-logo.py"))
-        font = generator["load_font"]("16-PodThings-Sans.bdf")
+        generator = runpy.run_path(str(ROOT / "scripts/generate-modernpod-logo.py"))
+        font = generator["load_font"]("16-ModernPod-Sans.bdf")
         for value in ("Here Comes the Sun", "Blinding Lights", "Bohemian Rhapsody"):
             self.assertLessEqual(generator["text_width"](font, value), 146, value)
         for value in ("Vol -74 dB", "Vol +6 dB", "Vol -74.0 dB"):
             self.assertLessEqual(generator["text_width"](font, value), 88, value)
         for variant in generator["THEMES"]:
-            skin = (ROOT / f"rockbox-firmware/wps/podthingsos-{variant}.320x240x16.wps"
+            skin = (ROOT / f"rockbox-firmware/wps/modernpodos-{variant}.320x240x16.wps"
                     ).read_text()
             for viewport in ("150,60,146,20,2", "150,90,146,18,2",
                              "150,117,146,18,2"):

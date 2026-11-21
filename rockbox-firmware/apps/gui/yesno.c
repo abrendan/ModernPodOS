@@ -35,7 +35,7 @@
 struct gui_yesno
 {
     struct viewport vp;
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
     struct viewport card;
     bool modern_card;
 #endif
@@ -96,7 +96,7 @@ static void gui_yesno_draw(struct gui_yesno * yn)
     display->fillrect(0, 0, vp->width, vp->height);
     vp->drawmode = oldmode;
 
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
     if (yn->modern_card)
     {
         display->set_viewport(&yn->card);
@@ -108,7 +108,7 @@ static void gui_yesno_draw(struct gui_yesno * yn)
     if(main_message->nb_lines + 3 < vp_lines)
         line_shift = 1;
 
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
     if (yn->modern_card)
     {
         /* Scrolling text restores the theme backdrop per line, which cuts
@@ -193,7 +193,7 @@ static void gui_yesno_draw(struct gui_yesno * yn)
     }
 #endif
     /* Include the card border and accent, not only its inset text viewport. */
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
     if (yn->modern_card)
         display->set_viewport(&yn->card);
 #endif
@@ -276,7 +276,7 @@ enum yesno_res gui_syncyesno_run_w_tmo(int ticks, enum yesno_res tmo_default_res
         sb_set_persistent_title(title, Icon_NOICON, i);
         viewportmanager_theme_enable(i, true, &(yn[i].vp));
 
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(HAVE_TOUCHSCREEN)
         struct viewport *vp=&yn[i].vp;
         /* Photo's themed viewport is 130px tall. Preserve three-line cards
          * using a smaller bottom margin, without reducing the font size. */

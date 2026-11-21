@@ -157,7 +157,7 @@ class ITunesReaderTests(unittest.TestCase):
         lib = Path(cls.temp.name) / "reader.so"
         subprocess.run(["cc", "-std=c99", "-Wall", "-Wextra", "-Werror",
                         "-shared", "-fPIC",
-                        str(APPS / "podthings_itunesdb.c"), "-o", str(lib)],
+                        str(APPS / "modernpod_itunesdb.c"), "-o", str(lib)],
                        check=True)
         cls.lib = C.CDLL(str(lib))
         cls.lib.itdb_open.argtypes = [C.POINTER(Database), READ, C.c_void_p, C.c_uint32]

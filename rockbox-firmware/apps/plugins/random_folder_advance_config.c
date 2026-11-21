@@ -19,7 +19,7 @@
  ****************************************************************************/
 #include "config.h"
 #include "plugin.h"
-#include "lib/podthings_branding.h"
+#include "lib/modernpod_branding.h"
 #include "file.h"
 
 #define RFA_LIST_DAT ROCKBOX_DIR "/folder_advance_list.dat" /* Folder data  */

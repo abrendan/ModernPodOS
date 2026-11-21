@@ -25,7 +25,7 @@
 #include "plugin.h"
 #include "albumart.h"
 #include "lib/read_image.h"
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #define PF_TITLE "Cover Flow"
 #define PF_SETTINGS_TITLE "Cover Flow Settings"
 #else
@@ -160,7 +160,7 @@ const struct button_mapping pf_context_buttons[] =
     || (CONFIG_KEYPAD == IPOD_3G_PAD) \
     || (CONFIG_KEYPAD == IPOD_4G_PAD)
     {PF_MENU,         BUTTON_MENU|BUTTON_REPEAT,  BUTTON_MENU},
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     {PF_BACK,         BUTTON_MENU|BUTTON_REL,     BUTTON_MENU},
 #else
     {PF_QUIT,         BUTTON_MENU|BUTTON_REL,     BUTTON_MENU},
@@ -290,7 +290,7 @@ typedef fb_data pix_t;
 #define ERROR_USER_ABORT    -4
 
 /* current version for cover cache */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #define CACHE_VERSION 8
 #else
 #define CACHE_VERSION 4
@@ -311,7 +311,7 @@ struct pf_config_t
 
      int auto_wps;
      int last_album;
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
      int last_track;
 #endif
 
@@ -524,7 +524,7 @@ static struct configdata config[] =
       show_album_name_conf },
     { TYPE_INT, 0, 2, { .int_p = &pf_cfg.auto_wps }, "auto wps", NULL },
     { TYPE_INT, 0, 999999, { .int_p = &pf_cfg.last_album }, "last album", NULL },
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     { TYPE_INT, -1, 999999, { .int_p = &pf_cfg.last_track }, "last track", NULL },
 #endif
     { TYPE_INT, 0, 1, { .int_p = &pf_cfg.backlight_mode }, "backlight", NULL },
@@ -597,7 +597,7 @@ static int cover_animation_keyframe;
 static int extra_fade;
 static int animation_steps = 1;
 
-#if defined(PODTHINGS_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
+#if defined(MODERNPOD_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
 /* Video renders much more slowly than S5L iPods. Keep transition duration
  * independent of render FPS, without rendering every intermediate keyframe.
  * Bound catch-up after disk stalls and never skip a whole album in one step. */
@@ -729,7 +729,7 @@ static void config_set_defaults(struct pf_config_t *cfg)
      cfg->show_fps = false;
      cfg->auto_wps = 0;
      cfg->last_album = 0;
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
      cfg->last_track = -1;
 #endif
      cfg->backlight_mode = 0;
@@ -1959,7 +1959,7 @@ static int pf_tcs_retrieve_track_title(int string_index, int disc_num, int track
     if (!track_buffer_avail(max_len))
         return 0;
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     /* Metadata may already contain a track prefix. Do not add a second one
      * or strip characters that may legitimately belong to a song title. */
     (void)disc_num;
@@ -2108,7 +2108,7 @@ bool retrieve_id3(struct mp3entry *id3, const char* file)
   The algorithm looks for the first track of the given album uses
   find_albumart to find the filename.
  */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 static struct mp3_albumart pf_embedded;
 static bool pf_has_embedded;
 #endif
@@ -2128,7 +2128,7 @@ static bool get_albumart_for_index_from_db(const int slide_index, char *buf,
     rb->tagcache_search_add_filter(&tcs, tag_albumartist,
                                    pf_idx.album_index[slide_index].artist_seek);
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     char embedded_path[MAX_PATH] = "";
     pf_has_embedded = false;
     ret = false;
@@ -2166,7 +2166,7 @@ static bool get_albumart_for_index_from_db(const int slide_index, char *buf,
  */
 static void draw_splashscreen(unsigned char * buf_tmp, size_t buf_tmp_size)
 {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     (void)buf_tmp; (void)buf_tmp_size;
     rb->lcd_set_background(N_BRIGHT(0));
     rb->lcd_set_foreground(N_BRIGHT(255));
@@ -2349,7 +2349,7 @@ static bool incremental_albumart_cache(bool verbose)
     aa_cache.input_bmp.width = DISPLAY_WIDTH;
     aa_cache.input_bmp.height = DISPLAY_HEIGHT;
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     if (pf_has_embedded)
     {
         int file = rb->open(aa_cache.file, O_RDONLY);
@@ -3522,7 +3522,7 @@ static void update_scroll_animation(void)
         speed = 512 + 16384 * (PFREAL_ONE + fsin(ia)) / PFREAL_ONE;
     }
 
-#if defined(PODTHINGS_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
+#if defined(MODERNPOD_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
     speed = MIN(32768, speed * animation_steps);
 #endif
     slide_frame += speed * step;
@@ -4821,13 +4821,13 @@ static int pictureflow_main(void)
     int fps = 0;
     int fpstxt_y;
     bool instant_update;
-#if defined(PODTHINGS_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
+#if defined(MODERNPOD_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
     unsigned long animation_tick = *rb->current_tick;
 #endif
 
     while (true) {
         current_update = *rb->current_tick;
-#if defined(PODTHINGS_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
+#if defined(MODERNPOD_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
         animation_steps = video_animation_steps(
             (unsigned long)current_update - animation_tick);
         animation_tick = current_update;
@@ -4935,7 +4935,7 @@ static int pictureflow_main(void)
             else if (pf_state == pf_cover_in)
                 reverse_animation();
             else if (pf_state == pf_cover_out)
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                 return PLUGIN_OK; /* another Back must exit, even mid-animation */
 #else
                 skip_animation_to_idle_state();
@@ -5075,7 +5075,7 @@ static int pictureflow_main(void)
                 if (pf_state == pf_scrolling)
                     set_current_slide(target);
 #if PF_PLAYBACK_CAPABLE
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
                 if(pf_cfg.auto_wps == 1 && button == PF_SELECT)
                 {
                     if (start_playback(true))
@@ -5092,7 +5092,7 @@ static int pictureflow_main(void)
                 skip_animation_to_show_tracks();
             else if (pf_state == pf_show_tracks)
             {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                 show_tracks_while_browsing=false;
                 if (start_playback(true))
                     return PLUGIN_GOTO_WPS;
@@ -5101,7 +5101,7 @@ static int pictureflow_main(void)
                     show_tracks_while_browsing = false;
 #if PF_PLAYBACK_CAPABLE
                 else if(
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                         true
 #else
                         pf_cfg.auto_wps != 0
@@ -5144,8 +5144,8 @@ enum plugin_status plugin_start(const void *parameter)
     if (init())
     {
         set_initial_slide(file_id3 ? file : NULL); /* may call splash */
-#ifdef PODTHINGS_OS
-        if (parameter && !rb->strcmp(parameter,"podthings:album") &&
+#ifdef MODERNPOD_OS
+        if (parameter && !rb->strcmp(parameter,"modernpod:album") &&
             pf_cfg.last_track>=0 && pf_idx.album_ct>0)
         {
             set_current_slide(MIN(pf_cfg.last_album,pf_idx.album_ct-1));
@@ -5169,7 +5169,7 @@ enum plugin_status plugin_start(const void *parameter)
 
     if ( ret == PLUGIN_OK || ret == PLUGIN_GOTO_WPS)
     {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         pf_cfg.last_track=pf_state==pf_show_tracks ? pf_tracks.sel : -1;
 #endif
         if (pf_state == pf_scrolling)

@@ -12,14 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 class CoverFlowNavigation(unittest.TestCase):
     def test_dispatcher_back_chain_on_both_ipods(self):
         dispatcher = function("rockbox-firmware/apps/root_menu.c", "load_screen")
-        bridge = "\n".join(function("rockbox-firmware/apps/podthings_music.c", name)
-                           for name in ("podthings_coverflow_wps_return",
-                                        "podthings_coverflow"))
+        bridge = "\n".join(function("rockbox-firmware/apps/modernpod_music.c", name)
+                           for name in ("modernpod_coverflow_wps_return",
+                                        "modernpod_coverflow"))
         code = r"""
 #include <assert.h>
 #include <stdbool.h>
 #include <stddef.h>
-#define PODTHINGS_OS 1
+#define MODERNPOD_OS 1
 #define HZ 100
 #define PLUGIN_DEMOS_DIR "/plugins/demos"
 enum {GO_TO_ROOT=-1, GO_TO_PREVIOUS=-2, GO_TO_PREVIOUS_BROWSER=-3,
@@ -39,7 +39,7 @@ static void status_save(bool force) {(void)force; ++status_saves;}
 static void push_current_activity(enum current_activity a) {(void)a;}
 static void pop_current_activity(void) {}
 static void pop_current_activity_without_refresh(void) {}
-static void tagtree_podthings_take_shuffle(void) {}
+static void tagtree_modernpod_take_shuffle(void) {}
 static bool tagcache_is_usable(void) {return usable;}
 static void splash(int ticks,const char *s) {(void)ticks;(void)s;}
 static int plugin_load(const char *path,const void *parameter)
@@ -75,7 +75,7 @@ static void leave_music(void)
 int main(void)
 {
     for(int i=0;i<SCREEN_COUNT;i++) items[i].function=menu;
-    items[GO_TO_COVER_FLOW].function=podthings_coverflow;
+    items[GO_TO_COVER_FLOW].function=modernpod_coverflow;
     for(int repeat=0;repeat<10;repeat++) {
         enter_flow(); plugin_result=PLUGIN_OK;
         assert(dispatch(GO_TO_COVER_FLOW)==GO_TO_MUSIC);

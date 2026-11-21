@@ -405,11 +405,11 @@ static bool clean_shutdown(enum shutdown_type sd_type,
             {
                 if (global_settings.show_shutdown_message)
                 {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                     if (sd_type == SHUTDOWN_REBOOT)
                         splashf(0, "\fRestarting\n%s\nSaving your settings...",
                                 splash_reboot_target() ?
-                                splash_reboot_target() : "PodThings OS");
+                                splash_reboot_target() : "ModernPod OS");
                     else
 #endif
                     splash(0, str(LANG_SHUTTINGDOWN));

@@ -42,7 +42,7 @@ unsigned short percent_to_volt_discharge[11] =
 /* voltages (millivolt) of 0%, 10%, ... 100% when charging enabled */
 unsigned short percent_to_volt_charge[11] =
 {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     /* One display scale in both states, as on the Video. Switching the
      * legacy curves reports 89% -> 57% at the same 4061mV on USB insertion.
      * This is still a voltage estimate, not a calibrated fuel gauge.

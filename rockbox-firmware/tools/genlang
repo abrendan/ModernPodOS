@@ -428,13 +428,13 @@ while(<LANG>) {
                     $id{$idstr} = $idnum;
                     $idnum[$user][$idnum]=$idstr;
 
-                    # Product labels for the two PodThings OS targets only.
+                    # Product labels for the two ModernPod OS targets only.
                     # Upstream credits, legal text and documentation are retained.
                     if ($t =~ /(?:^|:)(?:ipodvideo|ipod6g)(?:$|:)/) {
                         if ($idstr eq "LANG_ROCKBOX_TITLE") {
-                            $dest = $voice = '"PodThings OS"';
+                            $dest = $voice = '"ModernPod OS"';
                         } elsif ($idstr eq "LANG_ROCKBOX_INFO") {
-                            $dest = $voice = '"PodThings OS Info"';
+                            $dest = $voice = '"ModernPod OS Info"';
                         }
                     }
                     $source{$idstr}=$src;

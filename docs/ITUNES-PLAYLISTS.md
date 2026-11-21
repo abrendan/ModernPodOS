@@ -1,9 +1,9 @@
-# iTunes playlists — PodThings OS 0.6
+# iTunes playlists — ModernPod OS 0.6
 
 ## Use
 
 1. Sync music and playlists to the iPod with iTunes as usual, then eject it.
-2. Boot PodThings OS and open **Playlists → iTunes Playlists**.
+2. Boot ModernPod OS and open **Playlists → iTunes Playlists**.
 3. Choose a playlist to browse its tracks. Select a track to start the playlist
    from that track. Menu goes back. Your normal shuffle/repeat settings apply.
 4. **Playlists → Saved Playlists** retains the normal editable M3U/M3U8 catalog.
@@ -18,8 +18,8 @@ Unicode playlist/track/artist names use the existing multilingual fonts.
 - The browser never opens the iTunes database for writing and never changes
   synced playlists, music, play counts, ratings, smart rules or database checksums.
 - iTunes views have no rename/delete/move/edit/save context menu.
-- Playback uses a private M3U8 snapshot inside `/.podthingsloader/`, with a
-  normal PodThings OS playback queue. The existing current-playlist replacement
+- Playback uses a private M3U8 snapshot inside `/.modernpodloader/`, with a
+  normal ModernPod OS playback queue. The existing current-playlist replacement
   warning and party-mode protection still apply.
 - Working-queue changes through the normal Current Playlist screen affect only
   this playback copy, **not** the iTunes playlist. There is no write-back/sync.

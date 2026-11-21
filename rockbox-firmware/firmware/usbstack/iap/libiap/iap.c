@@ -205,8 +205,8 @@ static int32_t handle_command(struct IAPContext* ctx, uint8_t lingo, uint16_t co
         } break;
         case IAPGeneralCommandID_RequestIPodName: {
             // Note:  This should be pulled from .rockbox/playername.txt
-#ifdef PODTHINGS_OS
-            char ipod_name[32] = "PodThings OS";
+#ifdef MODERNPOD_OS
+            char ipod_name[32] = "ModernPod OS";
 #else
             char ipod_name[32] = "Rockbox";
 #endif

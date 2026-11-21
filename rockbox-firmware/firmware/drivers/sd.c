@@ -42,7 +42,7 @@ void sd_get_info(IF_MD(int drive,) struct storage_info *info)
 
     info->sector_size=card->blocksize;
     info->num_sectors=card->numblocks;
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     info->vendor="PTOS";
 #else
     info->vendor="Rockbox";

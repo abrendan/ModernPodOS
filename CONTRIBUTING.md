@@ -1,6 +1,6 @@
 # Contributing
 
-PodThings OS is native iPod firmware, not a web application. Keep changes scoped
+ModernPod OS is native iPod firmware, not a web application. Keep changes scoped
 to the relevant target and preserve upstream copyright and license notices.
 
 ## Before submitting

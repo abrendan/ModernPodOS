@@ -32,7 +32,7 @@
  *    NAND_MAX_BANKS-1 are probed at init; banks above 0 are reachable only
  *    because gpio_preinit() muxes all of PCON(9), which the BootROM does not.
  *  - By default only hardware-validated chips are driven. The explicit
- *    PODTHINGS_NANO_UNVALIDATED_WRITES experiment also permits the other
+ *    MODERNPOD_NANO_UNVALIDATED_WRITES experiment also permits the other
  *    recognized ID/bank rows. Unknown combinations remain rejected.
  *  - Storage goes through Apple's FTL (ftl-nano3g.c).
  *
@@ -116,7 +116,7 @@ static const struct nand_chip_info nand_chip_table[] =
     { 0xB614D5EC, 2,  8, 4096, 128, 4096, 3872, true  },
     /* Toshiba */
     { 0x3E94D589, 2,  3, 4096, 128, 4096, 3872, true  },
-#if defined(NAND_CHECK) || defined(PODTHINGS_NANO_UNVALIDATED_WRITES)
+#if defined(NAND_CHECK) || defined(MODERNPOD_NANO_UNVALIDATED_WRITES)
     /* The rest of the chips the original firmware knows. They are here for
      * the check image or an explicitly opted-in write experiment.
      * The check image identifies a chip and reads it to

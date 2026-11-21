@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/branding/podthings.svg" width="88" alt="PodThings OS logo">
+  <img src="assets/branding/modernpod.svg" width="88" alt="ModernPod OS logo">
 </p>
 
-<h1 align="center">PodThings OS</h1>
+<h1 align="center">ModernPod OS</h1>
 <p align="center">A modern, click-wheel-first firmware for classic iPods.<br>Built by abrendan. Based on Rockbox.</p>
 
 ---
 
-**PodThings OS** is a native Rockbox fork with iPod-style navigation, a modern
+**ModernPod OS** is a native Rockbox fork with iPod-style navigation, a modern
 interface and support for existing iTunes music libraries. This repository
 contains the actual firmware, bootloader, themes and native build tools.
 The desktop installer is maintained separately and is available at
-[podthings.space](https://podthings.space/).
+[modernpod.abrendan.dev](https://modernpod.abrendan.dev/).
 
 ## Supported iPods
 
@@ -22,9 +22,14 @@ The desktop installer is maintained separately and is available at
 | iPod Nano 3G, A1236 | `ipodnano3g` | Installation and playback confirmed on one 4 GB NAND variant |
 | iPod Photo / Color 4G | `ipodcolor` | New native port; builds/host checks, not yet physically tested |
 
-**Current release: 0.9.6** for all four targets. Includes corrected iTunes
-thumbnail padding, isolation of malformed artwork headers and automatic cover
-cache refreshes. See the [changelog](CHANGELOG.md) for release history.
+**Current release: 0.10.0 — ModernPod OS** for all four targets. The product name,
+firmware paths, themes and release packages have been renamed; the existing logo,
+colors and features are preserved. See the [changelog](CHANGELOG.md).
+
+**Upgrading from a release under the previous name requires the matching
+0.10.0 bootloader and an updated installer.** Old bootloaders do not look for
+`/.modernpodloader/modernpodos.ipod`. Do not install only the new firmware with
+an older bootloader. See the [migration guide](docs/MIGRATION.md).
 
 Photo/Color includes the same core features and 12 themes at its native 220×176
 resolution. It is not for the monochrome 4G or iPod Mini. See
@@ -45,7 +50,7 @@ restore. Read the [installation and recovery guide](docs/INSTALLATION.md) first.
   Choose themes in Settings > Appearance > Change Theme.
   See [theme installation](docs/THEME-TESTING.md).
 - **Boot choices:** normal boot uses your chosen firmware; Hold selects Apple
-  with the PodThings default, or PodThings OS with either alternative default.
+  with the ModernPod default, or ModernPod OS with either alternative default.
   Stock Rockbox lives separately in `/.rockbox/rockbox.ipod`.
 - **Music integration:** use iTunes playlists without editing them, prefer
   iTunes artwork, then embedded art, then a placeholder.
@@ -59,8 +64,8 @@ restore. Read the [installation and recovery guide](docs/INSTALLATION.md) first.
 
 ## Install or update
 
-Use the **PodThings OS Installer** from
-**[https://podthings.space/](https://podthings.space/)** for installation and
+Use the **ModernPod OS Installer** from
+**[https://modernpod.abrendan.dev/](https://modernpod.abrendan.dev/)** for installation and
 updates on **Video, Classic, and Photo/Color—not Nano 3G**.
 Nano users should follow the [Nano installation instructions](docs/INSTALLATION.md#nano-3g-a1236).
 Back up your iPod first, choose your exact model, and follow the
@@ -70,11 +75,11 @@ selecting a different one.
 Firmware lives at:
 
 ```text
-/.podthingsloader/podthingsos.ipod
+/.modernpodloader/modernpodos.ipod
 ```
 
 A firmware update is not a bootloader flash. On Video, Classic, and Photo/Color,
-use the PodThings OS Installer
+use the ModernPod OS Installer
 instead of generic third-party flashing tools or manually sending bootloader
 payloads. **Never flash the main firmware `.ipod` file to boot flash or mix
 model images.** Safely eject when the installer says the operation is complete.
@@ -132,9 +137,9 @@ Build firmware and bootloader for each target before packaging a combined
 release. To reproduce the Nano release's explicit opt-in write policy:
 
 ```sh
-PODTHINGS_NANO_UNVALIDATED_WRITES=1 PODTHINGS_STACK_USAGE=1 \
+MODERNPOD_NANO_UNVALIDATED_WRITES=1 MODERNPOD_STACK_USAGE=1 \
   bash scripts/rockbox-build.sh ipodnano3g firmware
-PODTHINGS_NANO_UNVALIDATED_WRITES=1 \
+MODERNPOD_NANO_UNVALIDATED_WRITES=1 \
   bash scripts/rockbox-build.sh ipodnano3g bootloader
 bash scripts/rockbox-build.sh ipodnano3g nandcheck
 bash scripts/rockbox-build.sh ipodnano3g checkwps
@@ -144,7 +149,7 @@ Omitting the write switch preserves the protected default. The RAM-only
 diagnostic rejects NAND writes regardless of that policy. Unknown chip/bank
 combinations remain rejected. Do not treat label removal as validation.
 
-`VERSION` supplies the default release number. Set `PODTHINGS_VERSION` only
+`VERSION` supplies the default release number. Set `MODERNPOD_VERSION` only
 when intentionally building a different version.
 
 ### Tests and release packages
@@ -156,12 +161,12 @@ ASAN_OPTIONS=detect_leaks=0 python3 -m unittest discover -s tests -p 'test_*.py'
 
 # After building all targets above:
 bash scripts/rockbox-theme-package.sh
-python3 scripts/package-podthings-release.py
+python3 scripts/package-modernpod-release.py
 ```
 
 The release packager checks all four already-built targets, invokes the Nano
 packager, and creates the combined download. To package Nano alone, run
-`PODTHINGS_NANO_UNVALIDATED_WRITES=1 python3 scripts/package-podthings-nano.py`.
+`MODERNPOD_NANO_UNVALIDATED_WRITES=1 python3 scripts/package-modernpod-nano.py`.
 
 Nano DFU packaging needs the host `mks5lboot` builder before packaging:
 

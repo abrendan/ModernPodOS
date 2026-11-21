@@ -29,8 +29,8 @@
 #include "pathfuncs.h"
 #include "settings.h"
 #include "wps.h"
-#ifdef PODTHINGS_OS
-#include "podthings_artwork.h"
+#ifdef MODERNPOD_OS
+#include "modernpod_artwork.h"
 #endif
 
 /* Define LOGF_ENABLE to enable logf output in this file */
@@ -58,7 +58,7 @@
  * The function return parameter is a pointer to the filename
  *   inside the given fullpath.
  */
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
 static const char* strip_filename(char* buf, int buf_size, const char* fullpath)
 {
     const char* sep;
@@ -105,7 +105,7 @@ static bool try_exts(char *path, int len)
 #define try_exts(path, len) file_exists(path)
 #endif
 
-#endif /* !PODTHINGS_OS */
+#endif /* !MODERNPOD_OS */
 /* Look for the first matching album art bitmap in the following list:
  *  ./<trackname><size>.{jpeg,jpg,bmp}
  *  ./<albumname><size>.{jpeg,jpg,bmp}
@@ -125,9 +125,9 @@ static bool try_exts(char *path, int len)
 bool search_albumart_files(const struct mp3entry *id3, const char *size_string,
                            char *buf, int buflen)
 {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     (void)size_string;
-    return id3 && podthings_itunes_art(id3->path, buf, buflen);
+    return id3 && modernpod_itunes_art(id3->path, buf, buflen);
 #else
     char path[MAX_PATH + 11]; /* need room for filename and null termination */
     char dir[MAX_PATH + 1];

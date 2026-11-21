@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Compile the production reader, not a reimplementation. Never an iPod simulator. */
 #define _POSIX_C_SOURCE 200809L
-#define PODTHINGS_ART_HOST
+#define MODERNPOD_ART_HOST
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include <pthread.h>
 #include <sched.h>
-#define ROCKBOX_DIR "/.podthingsloader"
+#define ROCKBOX_DIR "/.modernpodloader"
 #define MAX_PATH 260
 static char root[1024];
 struct mutex {pthread_mutex_t native;};
@@ -63,14 +63,14 @@ static bool file_exists(const char *p) {
 #define rename host_rename
 #define mkdir host_mkdir
 #define ffilesize host_size
-#include "../rockbox-firmware/apps/podthings_artwork.c"
+#include "../rockbox-firmware/apps/modernpod_artwork.c"
 
 static void *artwork_worker(void *arg)
 {
     const char *track=arg;
     for(int i=0;i<20;i++) {
         char out[MAX_PATH]={0};
-        assert(podthings_itunes_art(track,out,sizeof(out)));
+        assert(modernpod_itunes_art(track,out,sizeof(out)));
         assert(file_exists(out));
     }
     return NULL;
@@ -81,7 +81,7 @@ int main(int argc,char **argv) {
     snprintf(root,sizeof(root),"%s",argv[1]);
     for(int i=0;i<2;i++) {
         char out[MAX_PATH]={0};
-        bool ok=podthings_itunes_art(argv[2],out,sizeof(out));
+        bool ok=modernpod_itunes_art(argv[2],out,sizeof(out));
         assert(ok==atoi(argv[3]));
         if(ok) {
             assert(file_exists(out));
@@ -93,7 +93,7 @@ int main(int argc,char **argv) {
         /* Initialize via the serial calls above, then make the first worker
          * convert again rather than only testing an already-cached bitmap. */
         char out[MAX_PATH]={0};
-        assert(podthings_itunes_art(argv[2],out,sizeof(out)));
+        assert(modernpod_itunes_art(argv[2],out,sizeof(out)));
         assert(remove(out)==0);
         pthread_t threads[4];
         for(int i=0;i<4;i++)
@@ -106,7 +106,7 @@ int main(int argc,char **argv) {
         pa_hashes[0]^=12345;
         usb_callback(SYS_EVENT_USB_EXTRACTED,NULL);
         char out[MAX_PATH];
-        assert(podthings_itunes_art(argv[2],out,sizeof(out)));
+        assert(modernpod_itunes_art(argv[2],out,sizeof(out)));
         assert(pa_hashes[0]==hash && pa_seen_usb_epoch==pa_usb_epoch);
     }
     for(int fd=3;fd<128;fd++) assert(fcntl(fd,F_GETFD)==-1);

@@ -312,7 +312,7 @@ void get_image_filename(const char *start, const char* bmpdir,
                                 char *buf, int buf_size)
 {
     path_append(buf, bmpdir, start, buf_size);
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     if (!strncasecmp(buf,"/.rockbox/",10))
     {
         char legacy[MAX_PATH];

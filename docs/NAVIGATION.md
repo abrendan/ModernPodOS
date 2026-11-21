@@ -1,4 +1,4 @@
-# PodThings OS clickwheel navigation
+# ModernPod OS clickwheel navigation
 
 These changes apply only to iPod Video 5G and Classic 6G.
 

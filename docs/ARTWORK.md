@@ -64,7 +64,7 @@ API version changes, so the complete matching plugin set must be installed.
 ## Local derived cache
 
 Apple's files and music are opened read-only. The reader creates its own bounded
-on-disk lookup index and derived BMPs in `/.podthingsloader/itunes-art/`.
+on-disk lookup index and derived BMPs in `/.modernpodloader/itunes-art/`.
 This avoids scanning the entire iTunes library separately for every cover.
 Source fingerprints validate the index; resolved track/image links are checked
 against the current databases. Thumbnail-pixel hashes prevent reusing an old

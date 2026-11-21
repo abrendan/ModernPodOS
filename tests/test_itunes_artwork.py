@@ -58,7 +58,7 @@ class ITunesArtworkTests(unittest.TestCase):
         subprocess.run(["cc", "-std=c99", "-Wall", "-Wextra", "-Werror",
                         "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
                         "-pthread", "-I", str(APPS), str(ROOT / "tests/artwork_harness.c"),
-                        str(APPS / "podthings_itunesdb.c"), "-o", str(cls.exe)], check=True)
+                        str(APPS / "modernpod_itunesdb.c"), "-o", str(cls.exe)], check=True)
 
     @classmethod
     def tearDownClass(cls):
@@ -68,7 +68,7 @@ class ITunesArtworkTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        (root / ".podthingsloader").mkdir()
+        (root / ".modernpodloader").mkdir()
         (root / "iPod_Control/iTunes").mkdir(parents=True)
         (root / "iPod_Control/Artwork").mkdir(parents=True)
         (root / "iPod_Control/iTunes/iTunesDB").write_bytes(music() if music_data is None else music_data)
@@ -220,7 +220,7 @@ class ITunesArtworkTests(unittest.TestCase):
     def test_corrupt_local_index_and_partial_bitmap_are_recoverable(self):
         root = self.fixture()
         path = self.run_reader(root)
-        (root / ".podthingsloader/itunes-art/index").write_bytes(b"partial")
+        (root / ".modernpodloader/itunes-art/index").write_bytes(b"partial")
         path.write_bytes(b"BM")
         self.run_reader(root)
 
@@ -253,7 +253,7 @@ class ITunesArtworkTests(unittest.TestCase):
 
     def test_now_playing_metadata_ready_predicate_and_all_theme_guards(self):
         source = (APPS / "gui/skin_engine/skin_tokens.c").read_text()
-        actual = function(source,"static bool podthings_metadata_ready(")
+        actual = function(source,"static bool modernpod_metadata_ready(")
         shim = """
 #include <assert.h>
 #include <stdbool.h>
@@ -264,11 +264,11 @@ struct mp3entry {long length,filesize;int codectype;};
         main = """
 int main(void) {
  struct mp3entry p={0,0,0}, real={100,200,3}, untagged={0,200,3};
- assert(!podthings_metadata_ready(NULL));
- assert(!podthings_metadata_ready(&p));
- p.filesize=200;assert(!podthings_metadata_ready(&p));
- assert(podthings_metadata_ready(&real));
- assert(podthings_metadata_ready(&untagged));
+ assert(!modernpod_metadata_ready(NULL));
+ assert(!modernpod_metadata_ready(&p));
+ p.filesize=200;assert(!modernpod_metadata_ready(&p));
+ assert(modernpod_metadata_ready(&real));
+ assert(modernpod_metadata_ready(&untagged));
  return 0;
 }
 """
@@ -278,7 +278,7 @@ int main(void) {
         subprocess.run(["cc",str(path),"-o",str(exe)],check=True)
         subprocess.run([str(exe)],check=True)
         for variant in ("current","blue","purple"):
-            wps = (ROOT / f"rockbox-firmware/wps/podthingsos-{variant}.320x240x16.wps").read_text()
+            wps = (ROOT / f"rockbox-firmware/wps/modernpodos-{variant}.320x240x16.wps").read_text()
             self.assertIn("%?pQ<%s%?it<%it|%fn>|Loading...>",wps)
             self.assertIn("%?pQ<%s%?ia<%ia|Unknown artist>|>",wps)
             self.assertIn("%?pQ<%s%?id<%id|Unknown album>|>",wps)
@@ -292,7 +292,7 @@ int main(void) {
 #include <stddef.h>
 #include <string.h>
 #include <stdio.h>
-#define PODTHINGS_OS 1
+#define MODERNPOD_OS 1
 #define TAGCACHE_BUFSZ 260
 #define MAX_PATH 260
 #define AA_TYPE_JPG 3

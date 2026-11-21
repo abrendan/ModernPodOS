@@ -48,16 +48,16 @@
 #include "wps.h"
 #include "skin_buffer.h"
 #include "disk.h"
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #include "lcd.h"
 #include "font.h"
 #include "viewport.h"
-#include "bitmaps/podthings_credits.h"
+#include "bitmaps/modernpod_credits.h"
 #endif
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #include "dir.h"
 #include "file.h"
-#include "podthings_boot.h"
+#include "modernpod_boot.h"
 #endif
 
 static const struct browse_folder_info config = {ROCKBOX_DIR, SHOW_CFG};
@@ -131,15 +131,15 @@ static int show_credits(void)
     return 0;
 }
 
-#ifdef PODTHINGS_OS
-static void podthings_credit_line(int y, const char *text)
+#ifdef MODERNPOD_OS
+static void modernpod_credit_line(int y, const char *text)
 {
     int width;
     lcd_getstringsize(text, &width, NULL);
     lcd_putsxy((LCD_WIDTH - width) / 2, y, text);
 }
 
-static int show_podthings_credits(void)
+static int show_modernpod_credits(void)
 {
     viewportmanager_theme_enable(SCREEN_MAIN, false, NULL);
     /* The supplied logo is composited on this fixed brand-page background. */
@@ -147,12 +147,12 @@ static int show_podthings_credits(void)
     lcd_set_foreground(global_settings.fg_color);
     lcd_clear_display();
     lcd_setfont(FONT_UI);
-    podthings_credit_line(10, "Credits");
-    lcd_bmp(&bm_podthings_credits,
-            (LCD_WIDTH - BMPWIDTH_podthings_credits) / 2, 40);
-    podthings_credit_line(150, "abrendan");
-    podthings_credit_line(178, "PodThings OS");
-    podthings_credit_line(210, "Rockbox Team");
+    modernpod_credit_line(10, "Credits");
+    lcd_bmp(&bm_modernpod_credits,
+            (LCD_WIDTH - BMPWIDTH_modernpod_credits) / 2, 40);
+    modernpod_credit_line(150, "abrendan");
+    modernpod_credit_line(178, "ModernPod OS");
+    modernpod_credit_line(210, "Rockbox Team");
     lcd_update();
     while (true)
     {
@@ -525,9 +525,9 @@ MENUITEM_FUNCTION(timedate_item, MENU_FUNC_CHECK_RETVAL, ID2P(LANG_TIME_MENU),
                   time_screen,  NULL, Icon_Menu_setting );
 #endif
 
-#ifdef PODTHINGS_OS
-MENUITEM_FUNCTION(show_podthings_credits_item, 0, ID2P(LANG_CREDITS),
-                  show_podthings_credits, NULL, Icon_NOICON);
+#ifdef MODERNPOD_OS
+MENUITEM_FUNCTION(show_modernpod_credits_item, 0, ID2P(LANG_CREDITS),
+                  show_modernpod_credits, NULL, Icon_NOICON);
 MENUITEM_FUNCTION(show_credits_item, 0, "Rockbox Credits",
 #else
 MENUITEM_FUNCTION(show_credits_item, 0, ID2P(LANG_CREDITS),
@@ -545,8 +545,8 @@ MENUITEM_FUNCTION(show_legal_item, 0, ID2P(LANG_LEGAL_NOTICES),
 
 MAKE_MENU(info_menu, ID2P(LANG_SYSTEM), 0, Icon_System_menu,
           &show_info_item,
-#ifdef PODTHINGS_OS
-          &show_podthings_credits_item,
+#ifdef MODERNPOD_OS
+          &show_modernpod_credits_item,
 #endif
           &show_credits_item,
           &show_runtime_item, &show_legal_item, &debug_menu_item);
@@ -560,7 +560,7 @@ static int main_menu_config(void)
 }
 
 MENUITEM_FUNCTION(main_menu_config_item, 0, ID2P(LANG_MAIN_MENU),
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                   main_menu_config, NULL, Icon_NOICON);
 #else
                   main_menu_config, NULL, Icon_Rockbox);
@@ -569,7 +569,7 @@ MENUITEM_FUNCTION(main_menu_config_item, 0, ID2P(LANG_MAIN_MENU),
 /***********************************/
 /*    MAIN MENU                    */
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 static int reboot_to_official_firmware(void)
 {
     static const char *lines[] = {
@@ -592,7 +592,7 @@ static int reboot_to_official_firmware(void)
         splash(HZ * 3, "Charge the battery before rebooting.");
         return 0;
     }
-    if (!podthings_request_official_boot())
+    if (!modernpod_request_official_boot())
     {
         splash(HZ * 3, "Unable to save one-time reboot request.");
         return 0;
@@ -604,7 +604,7 @@ static int reboot_to_official_firmware(void)
     splash_set_reboot_target("Apple Firmware");
     default_event_handler(SYS_REBOOT);
     splash_set_reboot_target(NULL);
-    if (!podthings_cancel_official_boot())
+    if (!modernpod_cancel_official_boot())
         splash(HZ * 3, "Unable to clear pending reboot request.");
     return 0;
 }
@@ -645,7 +645,7 @@ static int reboot_to_rockbox(void)
         splash(HZ * 3, "Charge the battery before rebooting.");
         return 0;
     }
-    if (!podthings_request_rockbox_boot())
+    if (!modernpod_request_rockbox_boot())
     {
         splash(HZ * 3, "Unable to save one-time reboot request.");
         return 0;
@@ -653,7 +653,7 @@ static int reboot_to_rockbox(void)
     splash_set_reboot_target("Rockbox");
     default_event_handler(SYS_REBOOT);
     splash_set_reboot_target(NULL);
-    if (!podthings_cancel_rockbox_boot())
+    if (!modernpod_cancel_rockbox_boot())
         splash(HZ * 3, "Unable to clear pending reboot request.");
     return 0;
 }
@@ -682,7 +682,7 @@ static int reboot_to_disk_mode(void)
         splash(HZ * 3, "Charge the battery before rebooting.");
         return 0;
     }
-    if (!podthings_request_disk_boot())
+    if (!modernpod_request_disk_boot())
     {
         splash(HZ * 3, "Unable to save disk-mode request.");
         return 0;
@@ -690,7 +690,7 @@ static int reboot_to_disk_mode(void)
     splash_set_reboot_target("Disk Mode");
     default_event_handler(SYS_REBOOT);
     splash_set_reboot_target(NULL);
-    if (!podthings_cancel_disk_boot())
+    if (!modernpod_cancel_disk_boot())
         splash(HZ * 3, "Unable to clear disk-mode request.");
     return 0;
 }
@@ -702,34 +702,34 @@ static const char *boot_choice_name(int index, void *data, char *buf, size_t siz
 {
     (void)data; (void)buf; (void)size;
     static const char *choices[] = {
-        "PodThings OS", "Official Apple Firmware", "Rockbox Firmware"
+        "ModernPod OS", "Official Apple Firmware", "Rockbox Firmware"
     };
     return choices[index];
 }
 
 static int choose_default_firmware(void)
 {
-    int old = podthings_boot_default();
+    int old = modernpod_boot_default();
     bool rockbox = dir_exists("/.rockbox");
     struct simplelist_info info;
     simplelist_info_init(&info, "Default Firmware", rockbox ? 3 : 2, NULL);
     info.get_name = boot_choice_name;
-    info.selection = rockbox || old != PODTHINGS_BOOT_ROCKBOX ? old : 0;
+    info.selection = rockbox || old != MODERNPOD_BOOT_ROCKBOX ? old : 0;
     simplelist_show_list(&info);
     int chosen = info.selection;
     if (chosen < 0 || chosen >= info.count || chosen == old)
         return 0;
     const char *lines[] = {
         "Save default firmware?",
-        chosen == PODTHINGS_BOOT_OS ? "Normal: PodThings OS" :
-        chosen == PODTHINGS_BOOT_APPLE ? "Normal: Apple firmware" :
+        chosen == MODERNPOD_BOOT_OS ? "Normal: ModernPod OS" :
+        chosen == MODERNPOD_BOOT_APPLE ? "Normal: Apple firmware" :
                                        "Normal: Rockbox",
-        chosen == PODTHINGS_BOOT_OS ? "Hold: Apple firmware" :
-                                     "Hold: PodThings OS"
+        chosen == MODERNPOD_BOOT_OS ? "Hold: Apple firmware" :
+                                     "Hold: ModernPod OS"
     };
     const struct text_message message = { lines, 3 };
     if (gui_syncyesno_run(&message, NULL, NULL) == YESNO_YES &&
-        !podthings_set_boot_default(chosen))
+        !modernpod_set_boot_default(chosen))
         splash(HZ * 3, "Unable to save boot preference.");
     return 0;
 }
@@ -737,12 +737,12 @@ MENUITEM_FUNCTION(default_firmware_item, 0, "Default Firmware",
                   choose_default_firmware, NULL, Icon_System_menu);
 #endif
 
-#ifdef PODTHINGS_OS
-struct podthings_theme_choice {
+#ifdef MODERNPOD_OS
+struct modernpod_theme_choice {
     const char *file;
     const char *name;
 };
-static const struct podthings_theme_choice podthings_themes[] = {
+static const struct modernpod_theme_choice modernpod_themes[] = {
     { "current", "Current (Default)" }, { "blue", "Blue" },
     { "purple", "Purple" }, { "mint", "Mint" }, { "rose", "Rose" },
     { "amber", "Amber" }, { "graphite", "Graphite" },
@@ -754,23 +754,23 @@ static const char *theme_choice_name(int index, void *data, char *buf, size_t si
 {
     (void)buf; (void)size;
     const int *installed = data;
-    return podthings_themes[installed[index]].name;
+    return modernpod_themes[installed[index]].name;
 }
 
-static int change_podthings_theme(void)
+static int change_modernpod_theme(void)
 {
-    int installed[ARRAYLEN(podthings_themes)], count = 0;
+    int installed[ARRAYLEN(modernpod_themes)], count = 0;
     char path[MAX_PATH];
-    for (unsigned i = 0; i < ARRAYLEN(podthings_themes); i++)
+    for (unsigned i = 0; i < ARRAYLEN(modernpod_themes); i++)
     {
-        snprintf(path, sizeof(path), ROCKBOX_DIR "/themes/podthingsos-%s.cfg",
-                 podthings_themes[i].file);
+        snprintf(path, sizeof(path), ROCKBOX_DIR "/themes/modernpodos-%s.cfg",
+                 modernpod_themes[i].file);
         if (file_exists(path))
             installed[count++] = i;
     }
     if (!count)
     {
-        splash(HZ * 3, "No PodThings OS themes installed.");
+        splash(HZ * 3, "No ModernPod OS themes installed.");
         return 0;
     }
     struct simplelist_info info;
@@ -779,8 +779,8 @@ static int change_podthings_theme(void)
     simplelist_show_list(&info);
     if (info.selection >= 0 && info.selection < count)
     {
-        snprintf(path, sizeof(path), ROCKBOX_DIR "/themes/podthingsos-%s.cfg",
-                 podthings_themes[installed[info.selection]].file);
+        snprintf(path, sizeof(path), ROCKBOX_DIR "/themes/modernpodos-%s.cfg",
+                 modernpod_themes[installed[info.selection]].file);
         if (!settings_load_config(path, true))
             splash(HZ * 3, "Unable to load theme.");
         else
@@ -789,18 +789,18 @@ static int change_podthings_theme(void)
     return 0;
 }
 MENUITEM_FUNCTION(change_theme_item, 0, "Change Theme",
-                  change_podthings_theme, NULL, Icon_Wps);
+                  change_modernpod_theme, NULL, Icon_Wps);
 extern const struct menu_item_ex system_menu, startup_shutdown_menu;
 MENUITEM_SETTING_W_TEXT(listening_history, &global_settings.runtimedb,
                        "Listening History", NULL);
-MENUITEM_SETTING_W_TEXT(menu_branding, &global_settings.podthings_menu_branding,
+MENUITEM_SETTING_W_TEXT(menu_branding, &global_settings.modernpod_menu_branding,
                        "Show Branding on Menu", NULL);
-MENUITEM_SETTING_W_TEXT(wps_branding, &global_settings.podthings_wps_branding,
+MENUITEM_SETTING_W_TEXT(wps_branding, &global_settings.modernpod_wps_branding,
                        "Show Branding on Now Playing", NULL);
-MAKE_MENU(podthings_branding_settings,"Branding",NULL,Icon_Submenu_Entered,
+MAKE_MENU(modernpod_branding_settings,"Branding",NULL,Icon_Submenu_Entered,
           &menu_branding,&wps_branding);
 MAKE_MENU(appearance_settings, "Appearance", NULL, Icon_Submenu_Entered,
-          &change_theme_item, &display_menu, &podthings_branding_settings,
+          &change_theme_item, &display_menu, &modernpod_branding_settings,
           &theme_menu);
 MAKE_MENU(music_settings, "Music", NULL, Icon_Audio,
           &sound_settings, &playback_settings, &playlist_settings, &listening_history);
@@ -809,7 +809,7 @@ MAKE_MENU(device_settings, "Device", NULL, Icon_System_menu,
 #if CONFIG_RTC
           &timedate_item,
 #endif
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
           &reboot_official_item,
           &reboot_rockbox_item,
 #if defined(IPOD_VIDEO) || defined(IPOD_COLOR)
@@ -828,7 +828,7 @@ MAKE_MENU(advanced_settings, "Advanced", NULL, Icon_Submenu_Entered,
 MAKE_MENU(main_menu_, ID2P(LANG_SETTINGS), NULL, Icon_Submenu_Entered,
           &appearance_settings, &music_settings, &device_settings,
           &about_settings, &advanced_settings,
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
           &reboot_official_item,
           &reboot_rockbox_item,
 #if defined(IPOD_VIDEO) || defined(IPOD_COLOR)

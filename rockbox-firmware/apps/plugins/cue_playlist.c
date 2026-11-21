@@ -21,7 +21,7 @@
 /* convert supplied playlist file to a .cue file */
 
 #include "plugin.h"
-#include "lib/podthings_branding.h"
+#include "lib/modernpod_branding.h"
 
 #if defined(DEBUG) || defined(SIMULATOR)
     #define logf(...) rb->debugf(__VA_ARGS__); rb->debugf("\n")

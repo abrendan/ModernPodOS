@@ -39,7 +39,7 @@ static bool charging;
 static bool charging_state(void) { return charging; }
 """
         if fork:
-            definitions += "#define PODTHINGS_OS 1\n"
+            definitions += "#define MODERNPOD_OS 1\n"
         if video:
             definitions += "#define IPOD_VIDEO 1\n"
         program = definitions + tables + "\n" + function(

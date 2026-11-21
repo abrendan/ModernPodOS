@@ -332,7 +332,7 @@ bool check_rockboxdir(void)
            If .rockbox is missing, it wouldn't work anyway */
         FOR_NB_SCREENS(i)
             screens[i].clear_display();
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         splash(HZ*2, "No " ROCKBOX_DIR " directory");
 #else
         splash(HZ*2, "No .rockbox directory");
@@ -774,8 +774,8 @@ static int dirbrowse(void)
         button = get_action(CONTEXT_TREE|ALLOW_SOFTLOCK,
                             list_do_action_timeout(&tree_lists, HZ/2));
         oldbutton = button;
-#if defined(PODTHINGS_OS) && defined(HAVE_TAGCACHE)
-        if (id3db && tagtree_podthings_take_shuffle() &&
+#if defined(MODERNPOD_OS) && defined(HAVE_TAGCACHE)
+        if (id3db && tagtree_modernpod_take_shuffle() &&
             button!=SYS_USB_CONNECTED)
         {
             gui_synclist_select_item(&tree_lists,0);

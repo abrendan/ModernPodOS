@@ -27,9 +27,9 @@ HEADER = r"""
 #include <string.h>
 #include <strings.h>
 #include <stdlib.h>
-#define PODTHINGS_OS 1
+#define MODERNPOD_OS 1
 #define MAX_PATH 260
-#define ROCKBOX_DIR "/.podthingsloader"
+#define ROCKBOX_DIR "/.modernpodloader"
 #define MIN(a,b) ((a)<(b)?(a):(b))
 #define MAX(a,b) ((a)>(b)?(a):(b))
 """
@@ -143,24 +143,24 @@ int main(void) {
 """)
 
     def test_actual_shuffle_request_is_consumed_only_once(self):
-        first = function("rockbox-firmware/apps/tagtree.c", "tagtree_podthings_request_shuffle")
-        second = function("rockbox-firmware/apps/tagtree.c", "tagtree_podthings_take_shuffle")
-        self.run_c("static bool podthings_auto_shuffle;\n" + first + second + r"""
+        first = function("rockbox-firmware/apps/tagtree.c", "tagtree_modernpod_request_shuffle")
+        second = function("rockbox-firmware/apps/tagtree.c", "tagtree_modernpod_take_shuffle")
+        self.run_c("static bool modernpod_auto_shuffle;\n" + first + second + r"""
 int main(void) {
-    assert(!tagtree_podthings_take_shuffle());
-    tagtree_podthings_request_shuffle();
-    tagtree_podthings_request_shuffle();
-    assert(tagtree_podthings_take_shuffle());
-    assert(!tagtree_podthings_take_shuffle());
-    tagtree_podthings_request_shuffle();
-    assert(tagtree_podthings_take_shuffle());
-    assert(!tagtree_podthings_take_shuffle());
+    assert(!tagtree_modernpod_take_shuffle());
+    tagtree_modernpod_request_shuffle();
+    tagtree_modernpod_request_shuffle();
+    assert(tagtree_modernpod_take_shuffle());
+    assert(!tagtree_modernpod_take_shuffle());
+    tagtree_modernpod_request_shuffle();
+    assert(tagtree_modernpod_take_shuffle());
+    assert(!tagtree_modernpod_take_shuffle());
 }
 """)
 
     def test_no_branding_now_playing_shows_ipod_without_the_logo(self):
         for variant in ("current","blue","purple"):
-            skin=(ROOT/f"rockbox-firmware/wps/podthingsos-{variant}.320x240x16.wps").read_text()
+            skin=(ROOT/f"rockbox-firmware/wps/modernpodos-{variant}.320x240x16.wps").read_text()
             self.assertIn("%?pN<%Vd(P)%Vd(L)|%Vd(I)>",skin)
             self.assertIn("%Vl(I,12,4,116,16,2)",skin)
             self.assertIn("\niPod\n",skin)
@@ -169,18 +169,18 @@ int main(void) {
 
     def test_branding_preferences_are_independent_and_not_theme_gated(self):
         source = (ROOT / "rockbox-firmware/apps/gui/skin_engine/skin_tokens.c").read_text()
-        begin = source.index("if (token->type == SKIN_TOKEN_PODTHINGS_WPS_BRANDING)")
+        begin = source.index("if (token->type == SKIN_TOKEN_MODERNPOD_WPS_BRANDING)")
         condition = source[begin:source.index(";", begin) + 1]
         self.assertLess(begin, source.index("if (id3)", begin))
         root = (ROOT / "rockbox-firmware/apps/root_menu.c").read_text()
-        begin = root.index("snprintf(podthings_home_title")
+        begin = root.index("snprintf(modernpod_home_title")
         caption = root[begin:root.index(";", begin) + 1]
         self.run_c(r"""
-#define SKIN_TOKEN_PODTHINGS_WPS_BRANDING 1
-static struct {bool podthings_menu_branding,podthings_wps_branding;} global_settings;
-static char podthings_home_title[16];
+#define SKIN_TOKEN_MODERNPOD_WPS_BRANDING 1
+static struct {bool modernpod_menu_branding,modernpod_wps_branding;} global_settings;
+static char modernpod_home_title[16];
 static const char *branding(void) {
-    struct {int type;} value={SKIN_TOKEN_PODTHINGS_WPS_BRANDING}, *token=&value;
+    struct {int type;} value={SKIN_TOKEN_MODERNPOD_WPS_BRANDING}, *token=&value;
 """ + condition + r"""
     return NULL;
 }
@@ -189,9 +189,9 @@ static void caption(void) {
 }
 int main(void) {
     for(int menus=0;menus<2;menus++) for(int wps=0;wps<2;wps++) {
-      global_settings.podthings_menu_branding=menus;
-      global_settings.podthings_wps_branding=wps; caption();
-      assert(!strcmp(podthings_home_title,menus?"PodThings OS":"Home"));
+      global_settings.modernpod_menu_branding=menus;
+      global_settings.modernpod_wps_branding=wps; caption();
+      assert(!strcmp(modernpod_home_title,menus?"ModernPod OS":"Home"));
       assert((branding()!=NULL)==(bool)wps);
     }
 }

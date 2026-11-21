@@ -34,11 +34,11 @@ int tagtree_export(void);
 int tagtree_import(void);
 void tagtree_init(void) INIT_ATTR;
 bool tagtree_ready(void);
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 /* Returns 1 if the library root changed, 0 if retained, -1 if unavailable. */
-int tagtree_podthings_root(struct tree_context *c, const char *id);
-void tagtree_podthings_request_shuffle(void);
-bool tagtree_podthings_take_shuffle(void);
+int tagtree_modernpod_root(struct tree_context *c, const char *id);
+void tagtree_modernpod_request_shuffle(void);
+bool tagtree_modernpod_take_shuffle(void);
 #endif
 int tagtree_enter(struct tree_context* c, bool is_visible);
 void tagtree_exit(struct tree_context* c, bool is_visible);

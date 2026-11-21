@@ -344,7 +344,7 @@ static void style_line(struct screen *display,
                                             height*line->line);
             break;
         case STYLE_COLORBAR:
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
             /* Rounded, inset selection cards. No floating point or alpha
              * blending is needed on the clickwheel targets. */
             display->set_drawmode(DRMODE_BG | DRMODE_INVERSEVID);

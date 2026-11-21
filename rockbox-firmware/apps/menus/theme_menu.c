@@ -413,7 +413,7 @@ MENUITEM_SETTING(cursor_style, &global_settings.cursor_style, NULL);
 MENUITEM_SETTING(sep_menu, &global_settings.list_separator_height, NULL);
 #endif
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 MAKE_MENU(theme_menu, "Advanced Theme Settings",
 #else
 MAKE_MENU(theme_menu, ID2P(LANG_THEME_MENU),

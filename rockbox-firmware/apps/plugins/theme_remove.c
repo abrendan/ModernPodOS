@@ -22,9 +22,9 @@
 
 
 /* taken from apps/gui/wps_parser.c */
-#ifdef PODTHINGS_OS
-#define WPS_DEFAULTCFG WPS_DIR "/podthings_default.wps"
-#define RWPS_DEFAULTCFG WPS_DIR "/podthings_default.rwps"
+#ifdef MODERNPOD_OS
+#define WPS_DEFAULTCFG WPS_DIR "/modernpod_default.wps"
+#define RWPS_DEFAULTCFG WPS_DIR "/modernpod_default.rwps"
 #else
 #define WPS_DEFAULTCFG WPS_DIR "/rockbox_default.wps"
 #define RWPS_DEFAULTCFG WPS_DIR "/rockbox_default.rwps"
@@ -32,8 +32,8 @@
 
 #define CONFIG_FILENAME "theme_remove.cfg"
 #define LOG_FILENAME    "/theme_remove_log.txt"
-#ifdef PODTHINGS_OS
-#define RB_FONTS_CONFIG VIEWERS_DIR "/podthings-fonts.config"
+#ifdef MODERNPOD_OS
+#define RB_FONTS_CONFIG VIEWERS_DIR "/modernpod-fonts.config"
 #else
 #define RB_FONTS_CONFIG VIEWERS_DIR "/rockbox-fonts.config"
 #endif

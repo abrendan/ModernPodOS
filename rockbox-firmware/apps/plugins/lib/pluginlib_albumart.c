@@ -23,7 +23,7 @@
 #include <plugin.h>
 #include "wrappers.h"
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #define write rb->write
 #define remove rb->remove
 #define rename rb->rename
@@ -40,7 +40,7 @@
 #define mutex_lock rb->mutex_lock
 #define mutex_unlock rb->mutex_unlock
 /* No plugin ABI change: compile the same bounded reader with file-API wrappers. */
-#include "../../podthings_itunesdb.c"
-#include "../../podthings_artwork.c"
+#include "../../modernpod_itunesdb.c"
+#include "../../modernpod_artwork.c"
 #endif
 #include "../../recorder/albumart.c"

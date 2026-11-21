@@ -67,7 +67,7 @@ Example
 */
 
 #include "plugin.h"
-#include "lib/podthings_branding.h"
+#include "lib/modernpod_branding.h"
 #include "lib/configfile.h"
 
 #define MIN_ELAPSED_MS (500) /*should not be lower than value found in playback.c*/

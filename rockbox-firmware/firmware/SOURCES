@@ -4,8 +4,8 @@
 ata_idle_notify.c
 events.c
 backlight.c
-#if defined(PODTHINGS_OS)
-common/podthings_boot.c
+#if defined(MODERNPOD_OS)
+common/modernpod_boot.c
 #endif
 #if CONFIG_BUFLIB_BACKEND == BUFLIB_BACKEND_MEMPOOL
 buflib_mempool.c

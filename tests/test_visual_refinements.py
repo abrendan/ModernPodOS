@@ -35,11 +35,11 @@ class VisualRefinements(unittest.TestCase):
             ROOT / "rockbox-firmware/apps/lang/english.lang",
         ):
             source = path.read_text()
-            for removed in ("podthings_smooth_text", "lcd_set_smooth_text",
+            for removed in ("modernpod_smooth_text", "lcd_set_smooth_text",
                             "lcd_smooth_glyph_part", "smooth_text_enabled",
-                            "LANG_PODTHINGS_SMOOTH_TEXT", "Smooth Text (Beta)"):
+                            "LANG_MODERNPOD_SMOOTH_TEXT", "Smooth Text (Beta)"):
                 self.assertNotIn(removed, source, str(path))
-        self.assertFalse((ROOT / "rockbox-firmware/firmware/export/podthings_text.h").exists())
+        self.assertFalse((ROOT / "rockbox-firmware/firmware/export/modernpod_text.h").exists())
         renderer = LCD.read_text()
         self.assertIn("bmp_part_fn = lcd_alpha_bitmap_part;", renderer)
         self.assertIn("bmp_part_fn = LCDFN(mono_bmp_part_helper);", renderer)
@@ -88,7 +88,7 @@ int main(void) {
  return 0;
 }
 ''')
-        self.assertIn("#if defined(PODTHINGS_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))", source)
+        self.assertIn("#if defined(MODERNPOD_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))", source)
         self.assertIn("speed = MIN(32768, speed * animation_steps);", source)
 
     def test_setting_and_safe_reboot_card_integration(self):
@@ -100,7 +100,7 @@ int main(void) {
                             body.index("default_event_handler(SYS_REBOOT)"))
             self.assertGreater(body.index("splash_set_reboot_target(NULL)"),
                                body.index("default_event_handler(SYS_REBOOT)"))
-            self.assertIn("podthings_cancel_",body)
+            self.assertIn("modernpod_cancel_",body)
         yesno = (ROOT / "rockbox-firmware/apps/gui/yesno.c").read_text()
         self.assertIn("splash_draw_card(display, &yn->card)", yesno)
         self.assertNotIn("set_viewport(&content)", yesno)  # no dangling scroll viewport

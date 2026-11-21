@@ -141,15 +141,15 @@ static const struct usb_qualifier_descriptor __attribute__((aligned(2)))
 };
 
 static const struct usb_string_descriptor usb_string_iManufacturer =
-#ifdef PODTHINGS_OS
-USB_STRING_INITIALIZER(u"PodThings OS");
+#ifdef MODERNPOD_OS
+USB_STRING_INITIALIZER(u"ModernPod OS");
 #else
 USB_STRING_INITIALIZER(u"Rockbox.org");
 #endif
 
 static const struct usb_string_descriptor usb_string_iProduct =
-#ifdef PODTHINGS_OS
-USB_STRING_INITIALIZER(u"PodThings OS");
+#ifdef MODERNPOD_OS
+USB_STRING_INITIALIZER(u"ModernPod OS");
 #else
 USB_STRING_INITIALIZER(u"Rockbox media player");
 #endif

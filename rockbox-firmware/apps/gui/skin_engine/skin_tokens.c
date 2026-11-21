@@ -399,7 +399,7 @@ static const char* get_filename_token(struct wps_token *token, char* filename,
 }
 
 /* All tokens which only need the info to return a value go in here */
-static bool podthings_metadata_ready(const struct mp3entry *id3)
+static bool modernpod_metadata_ready(const struct mp3entry *id3)
 {
     return id3 && (id3->length || id3->filesize) &&
            id3->codectype != AFMT_UNKNOWN;
@@ -410,12 +410,12 @@ const char *get_id3_token(struct wps_token *token, struct mp3entry *id3,
 {
     struct wps_state *state = get_wps_state();
     if (token->type == SKIN_TOKEN_METADATA_READY)
-        return podthings_metadata_ready(id3) ? "ready" : NULL;
-#ifdef PODTHINGS_OS
+        return modernpod_metadata_ready(id3) ? "ready" : NULL;
+#ifdef MODERNPOD_OS
     if (token->type == SKIN_TOKEN_SCRUB_MODE)
-        return podthings_scrub_active() ? "scrub" : NULL;
-    if (token->type == SKIN_TOKEN_PODTHINGS_WPS_BRANDING)
-        return global_settings.podthings_wps_branding ? "branding" : NULL;
+        return modernpod_scrub_active() ? "scrub" : NULL;
+    if (token->type == SKIN_TOKEN_MODERNPOD_WPS_BRANDING)
+        return global_settings.modernpod_wps_branding ? "branding" : NULL;
 #endif
     if (id3)
     {

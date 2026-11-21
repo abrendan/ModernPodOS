@@ -17,7 +17,7 @@ class ITunesBrowserTests(unittest.TestCase):
         folder = Path(cls.temp.name)
         # Use the entire production browser body; only platform headers are
         # replaced by the explicit host shims in the harness.
-        body = (APPS / "podthings_itunes.c").read_text()
+        body = (APPS / "modernpod_itunes.c").read_text()
         body = re.sub(r'^#include .*\n', '', body, flags=re.M)
         (folder / "itunes-ui-under-test.c").write_text(body)
         cls.exe = folder / "browser-test"
@@ -26,7 +26,7 @@ class ITunesBrowserTests(unittest.TestCase):
             "-fsanitize=undefined", "-fno-sanitize-recover=all",
             "-I", str(folder), "-I", str(APPS),
             str(ROOT / "tests/itunes_ui_harness.c"),
-            str(APPS / "podthings_itunesdb.c"), "-o", str(cls.exe),
+            str(APPS / "modernpod_itunesdb.c"), "-o", str(cls.exe),
         ], check=True)
 
     @classmethod
@@ -40,13 +40,13 @@ class ITunesBrowserTests(unittest.TestCase):
             (apple / "iTunes").mkdir(parents=True)
             (apple / "Music/F00").mkdir(parents=True)
             (apple / "Music/F01").mkdir(parents=True)
-            (root / ".podthingsloader").mkdir()
+            (root / ".modernpodloader").mkdir()
             (apple / "Music/F00/DEF.mp3").write_bytes(b"fixture-media")
             (apple / "Music/F01/ABC.m4a").write_bytes(b"fixture-media")
             if scenario != "no_db":
                 (apple / "iTunes/iTunesDB").write_bytes(
                     db if db is not None else database())
-            sentinel = root / ".podthingsloader/itunes-playback-a.m3u8"
+            sentinel = root / ".modernpodloader/itunes-playback-a.m3u8"
             sentinel.write_bytes(b"existing playback must survive\n")
             before = {p.relative_to(root): hashlib.sha256(p.read_bytes()).digest()
                       for p in apple.rglob("*") if p.is_file()}

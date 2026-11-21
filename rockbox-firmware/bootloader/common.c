@@ -43,7 +43,7 @@
 #include "rb-loader.h"
 #endif
 #include "disk.h"
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #include "bitmaps/rockboxlogo.h"
 #endif
 
@@ -80,8 +80,8 @@ void reset_screen(void)
 #endif
 }
 
-#ifdef PODTHINGS_OS
-void podthings_boot_splash(void)
+#ifdef MODERNPOD_OS
+void modernpod_boot_splash(void)
 {
     lcd_set_background(LCD_RGBPACK(0x0e, 0x0b, 0x16));
     lcd_set_foreground(LCD_RGBPACK(0xfa, 0xf8, 0xff));

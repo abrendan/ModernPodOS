@@ -892,7 +892,7 @@ static const struct plugin_api rockbox_api = {
 
     /* new stuff at the end, sort into place next time
        the API gets incompatible */
-#if defined(PODTHINGS_OS) && defined(HAVE_JPEG)
+#if defined(MODERNPOD_OS) && defined(HAVE_JPEG)
     clip_jpeg_fd,
 #endif
 };

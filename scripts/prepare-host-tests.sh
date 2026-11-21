@@ -3,12 +3,12 @@
 # Generate the font fixtures needed by the host tests; no ARM toolchain needed.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-python3 "$root/scripts/generate-podthings-fonts.py"
+python3 "$root/scripts/generate-modernpod-fonts.py"
 make -C "$root/rockbox-firmware/tools" convbdf CC=cc
-stage="$root/generated-artifacts/podthings-theme-package/.podthingsloader/fonts"
+stage="$root/generated-artifacts/modernpod-theme-package/.modernpodloader/fonts"
 mkdir -p "$stage"
 for height in 16 22; do
     "$root/rockbox-firmware/tools/convbdf" -f \
-        -o "$stage/$height-PodThings-Sans.fnt" \
-        "$root/rockbox-firmware/fonts/$height-PodThings-Sans.bdf"
+        -o "$stage/$height-ModernPod-Sans.fnt" \
+        "$root/rockbox-firmware/fonts/$height-ModernPod-Sans.bdf"
 done

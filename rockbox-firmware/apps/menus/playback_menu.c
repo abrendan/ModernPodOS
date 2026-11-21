@@ -59,7 +59,7 @@ static int setcrossfadeonexit_callback(int action,
 
 /***********************************/
 /*    PLAYBACK MENU                */
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
 MENUITEM_SETTING(shuffle_item, &global_settings.playlist_shuffle, NULL);
 #endif
 MENUITEM_SETTING(repeat_mode, &global_settings.repeat_mode, NULL);
@@ -185,7 +185,7 @@ MENUITEM_SETTING(playback_log, &global_settings.playback_log, NULL);
 
 MAKE_MENU(playback_settings,ID2P(LANG_PLAYBACK),0,
           Icon_Playback_menu,
-#ifndef PODTHINGS_OS
+#ifndef MODERNPOD_OS
           &shuffle_item,
 #endif
           &repeat_mode, &play_selected,

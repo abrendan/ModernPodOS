@@ -86,7 +86,7 @@ bool nand_geometry_writes_allowed(const struct nand_geometry *geo)
 #if defined(NAND_CHECK) || defined(NAND_TEST_READONLY)
     (void)geo;
     return false;
-#elif defined(PODTHINGS_NANO_UNVALIDATED_WRITES)
+#elif defined(MODERNPOD_NANO_UNVALIDATED_WRITES)
     (void)geo;
     return true;
 #else

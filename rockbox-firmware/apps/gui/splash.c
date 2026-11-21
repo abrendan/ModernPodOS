@@ -51,8 +51,8 @@ static long progress_next_tick, talked_tick;
     #define MAXBUFFER (512)
 #endif
 
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(BOOTLOADER)
-#define PODTHINGS_MODERN_SPLASH
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(BOOTLOADER)
+#define MODERNPOD_MODERN_SPLASH
 #define RECT_SPACING 12
 #define SPLASH_TOP_DETAIL 12
 #else
@@ -61,7 +61,7 @@ static long progress_next_tick, talked_tick;
 #endif
 #define SPLASH_MEMORY_INTERVAL (HZ)
 
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
 /* Static firmware names only; never a pointer to a temporary message. */
 static const char *reboot_target;
 void splash_set_reboot_target(const char *target) { reboot_target=target; }
@@ -217,7 +217,7 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
     int space_w, chr_h;
     int width = vp->width - RECT_SPACING*2;
     int height = vp->height;
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
     height-=SPLASH_TOP_DETAIL+RECT_SPACING*2;
     width=MIN(width,272);
 #endif
@@ -376,7 +376,7 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
 
     screen->scroll_stop();
 
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
     maxw=MIN(MAX(maxw,216),vp->width-RECT_SPACING*2);
     maxh=MAX(maxh,44);
 #endif
@@ -400,7 +400,7 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
     max_width[screen->screen_type] = width - 2*RECT_SPACING;
     max_height[screen->screen_type] = height - 2*RECT_SPACING - SPLASH_TOP_DETAIL;
 
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
     if (screen->is_color)
         popup_card(screen,vp);
     else
@@ -454,7 +454,7 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
     }
 
     /* center y within the available splash box */
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
     y=RECT_SPACING+SPLASH_TOP_DETAIL+MAX(0,(maxh-y)/2);
 #else
     if (y < maxh)
@@ -469,7 +469,7 @@ static bool splash_internal(struct screen * screen, const char *fmt, va_list ap,
         if (lines[i].len > 0)
         {
             x = lines[i].x;
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
             if (has_tabs) x+=RECT_SPACING;
 #endif
             screen->putsxyf(x, y, "%.*s", lines[i].len, lines[i].str);
@@ -567,7 +567,7 @@ void splash_progress(int current, int total, const char *fmt, ...)
 #else
             const int sb_flags = HORIZONTAL;
 #endif
-#ifdef PODTHINGS_MODERN_SPLASH
+#ifdef MODERNPOD_MODERN_SPLASH
             if (screen->is_color)
                 popup_progress(screen,&vp,current,total);
             else

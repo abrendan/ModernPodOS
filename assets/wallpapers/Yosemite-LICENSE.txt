@@ -17,7 +17,7 @@ In some countries this may not be legally possible; if so:
 Ted Wakabayashi grants anyone the right to use this work for any purpose,
 without any conditions, unless such conditions are required by law."
 
-PodThings OS modifications:
+ModernPod OS modifications:
 - Center-cropped and resized to 320x240; metadata stripped.
 - Generated menu/playback versions use dark tinting and pre-rendered blur
   behind glass panels for readability.

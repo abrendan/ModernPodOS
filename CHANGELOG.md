@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 — ModernPod OS
+
+- Rename the product across firmware, bootloaders, source identifiers, resource
+  paths, theme/font names, packaging and documentation.
+- Use `/.modernpodloader/modernpodos.ipod` with a matching 0.10.0 bootloader.
+- Move the installer link to https://modernpod.abrendan.dev; Nano still uses
+  its separate model-specific installation process.
+- Preserve the iPod logo artwork, color palettes, features and upstream credits.
+- Require the complete matching plugins; previous plugin builds are rejected.
+- Do not migrate by deleting the prior installation or formatting the disk.
+
 ## 0.9.6
 
 - Correct padded iTunes thumbnail bounds in the shared artwork reader.
@@ -11,7 +22,7 @@
 
 - Add the native 32 MB Photo/Color target without changing upstream hardware
   drivers, LCD format, codec/plugin buffers or bootloader memory boundaries.
-- Enable the shared PodThings OS menus, navigation, credits, iTunes playlists,
+- Enable the shared ModernPod OS menus, navigation, credits, iTunes playlists,
   artwork, Cover Flow, seek/volume overlays, branding controls and boot choices.
 - Port all 12 themes to native 220×176 viewports, artwork masks, materials,
   selection pills and overlays. Use the 16px Unicode font for menus/metadata.
@@ -32,7 +43,7 @@
   complete matching firmware and plugins.
 - Remove Reboot to Disk Mode from Classic/Nano Settings rather than substitute
   bootloader USB mode. Their updated loaders consume obsolete disk requests
-  and return to PodThings OS without entering that substitute.
+  and return to ModernPod OS without entering that substitute.
 - Keep Video's Apple Disk Mode path. Minimum bootloader is 0.9.3 for Video and
   0.9.4 for Classic/Nano. Automatic Apple Disk Mode on those S5L8702 models
   remains unresolved.
@@ -82,9 +93,9 @@
 - Current is the fresh-install default; Default is now its compatibility alias.
   Named Purple and other saved selections remain available.
 - Boot stock Rockbox from `/.rockbox/rockbox.ipod`, with a conditional one-time
-  Settings action and fallback to PodThings OS if the image cannot load.
+  Settings action and fallback to ModernPod OS if the image cannot load.
 - Save the default firmware independently of one-time reboot requests.
-  Hold always recovers PodThings OS when Apple or Rockbox is the default.
+  Hold always recovers ModernPod OS when Apple or Rockbox is the default.
 - Add Appearance > Change Theme with friendly installed-theme names; retain
   all legacy controls under Advanced Theme Settings at the bottom.
 - Correct the two Branding menu labels.
@@ -94,7 +105,7 @@
 
 - Fix Liquid Glass selected text clearing a rectangular hole in its highlight.
   Paint the text well in foreground mode so the landscape cannot erase it.
-- Name the purple default `podthingsos-default`; retain `podthingsos-purple`
+- Name the purple default `modernpodos-default`; retain `modernpodos-purple`
   as a compatibility preset so existing saved themes continue working.
 - Add bright Pearl, Sky and Lavender themes with dark, high-contrast text.
 - Replace the tiny volume readout with a centered, rounded overlay, live
@@ -120,7 +131,7 @@
 
 ## 0.8.3 — New iPod identity and Video handoff revision
 
-- Replace the PodThings OS logo in firmware, bootloaders, theme palettes and
+- Replace the ModernPod OS logo in firmware, bootloaders, theme palettes and
   repository branding with the new cream-to-lavender iPod SVG; fix its missing
   body gradient while preserving the supplied colors and proportions.
 - Keep Video storage awake while persisting one-time Apple request deletion,
@@ -144,7 +155,7 @@
 - Enable the modern default status bar and migrate early bundled Video theme
   configurations once, preserving palettes, custom themes and branding choices.
 - Add a read-only, validated Apple firmware-partition fallback to the Video
-  loader; failed one-time requests fall back to PodThings instead of stopping.
+  loader; failed one-time requests fall back to ModernPod instead of stopping.
 - Require Video bootloader 0.8.1 in installer metadata; other model minimums
   remain unchanged. Add model-specific patch packaging and regression tests.
 
@@ -160,7 +171,7 @@
 
 ## Earlier development
 
-- PodThings OS branding, native splash/credits and `/.podthingsloader` layout.
+- ModernPod OS branding, native splash/credits and `/.modernpodloader` layout.
 - Menu-as-Back iPod navigation; wheel seeking with a temporary scrub mode.
 - Modern Current, Blue and Purple themes, Unicode fonts and battery/volume UI.
 - Read-only use of iTunes playlists and artwork, Cover Flow, Shuffle Songs,

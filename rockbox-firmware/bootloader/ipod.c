@@ -43,11 +43,11 @@
 #include "common.h"
 #include "rb-loader.h"
 #include "loader_strerror.h"
-#if defined(PODTHINGS_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
-#define PODTHINGS_PP_BOOT
+#if defined(MODERNPOD_OS) && (defined(IPOD_VIDEO) || defined(IPOD_COLOR))
+#define MODERNPOD_PP_BOOT
 #endif
-#ifdef PODTHINGS_PP_BOOT
-#include "podthings_boot.h"
+#ifdef MODERNPOD_PP_BOOT
+#include "modernpod_boot.h"
 #include "ipodvideo-apple.h"
 #endif
 #include "hwcompat.h"
@@ -311,7 +311,7 @@ void* main(void)
     bool button_was_held;
     struct partinfo pinfo;
     unsigned short* identify_info;
-#ifdef PODTHINGS_PP_BOOT
+#ifdef MODERNPOD_PP_BOOT
     int official_once;
     int boot_target;
 #endif
@@ -350,13 +350,13 @@ void* main(void)
 
     lcd_setfont(FONT_SYSFIXED);
 
-#ifdef PODTHINGS_PP_BOOT
-    podthings_boot_splash();
-    printf("PodThings OS boot loader");
+#ifdef MODERNPOD_PP_BOOT
+    modernpod_boot_splash();
+    printf("ModernPod OS boot loader");
 #else
     printf("Rockbox boot loader");
 #endif
-#ifdef PODTHINGS_PP_BOOT
+#ifdef MODERNPOD_PP_BOOT
     printf("Version: %s - based on Rockbox", rbversion);
 #else
     printf("Version: %s", rbversion);
@@ -404,19 +404,19 @@ void* main(void)
         fatal_error();
     }
 
-#ifdef PODTHINGS_PP_BOOT
+#ifdef MODERNPOD_PP_BOOT
     /* The request is cleared and persisted before the Apple handoff. */
     if (file_exists(ROCKBOX_DIR "/boot-official-once"))
     {
         verbose = true;
         printf("Preparing Apple firmware...");
     }
-    official_once = podthings_consume_official_boot();
-    int rockbox_once = podthings_consume_rockbox_boot();
-    int disk_once = podthings_consume_disk_boot();
-    boot_target = podthings_boot_resolve_disk(podthings_boot_default(), button_was_held,
+    official_once = modernpod_consume_official_boot();
+    int rockbox_once = modernpod_consume_rockbox_boot();
+    int disk_once = modernpod_consume_disk_boot();
+    boot_target = modernpod_boot_resolve_disk(modernpod_boot_default(), button_was_held,
                                          official_once, rockbox_once, disk_once);
-    if (boot_target == PODTHINGS_BOOT_DISK)
+    if (boot_target == MODERNPOD_BOOT_DISK)
     {
         /* The same Apple ROM handoff used by the existing USB recovery path.
          * Request deletion has already been flushed with the disk awake. */
@@ -431,14 +431,14 @@ void* main(void)
 #endif
         system_reboot();
     }
-    if (boot_target == PODTHINGS_BOOT_ROCKBOX)
+    if (boot_target == MODERNPOD_BOOT_ROCKBOX)
     {
         printf("Loading Rockbox...");
         rc = load_firmware(loadbuffer, "/.rockbox/rockbox.ipod", MAX_LOADSIZE);
         if (rc > 0)
             return (void*)DRAM_START;
-        printf("Rockbox unavailable; starting PodThings OS");
-        boot_target = PODTHINGS_BOOT_OS;
+        printf("Rockbox unavailable; starting ModernPod OS");
+        boot_target = MODERNPOD_BOOT_OS;
     }
     /* Make progress/failures visible for the requested Apple handoff. */
     if (official_once != 0)
@@ -449,8 +449,8 @@ void* main(void)
         sleep(HZ);
     }
 #endif
-#ifdef PODTHINGS_PP_BOOT
-    if (boot_target == PODTHINGS_BOOT_APPLE)
+#ifdef MODERNPOD_PP_BOOT
+    if (boot_target == MODERNPOD_BOOT_APPLE)
 #else
     if (button_was_held || (btn==BUTTON_MENU))
 #endif
@@ -474,7 +474,7 @@ void* main(void)
                firmware image in RAM  */
             haveramos = (memcmp((void*)(DRAM_START+0x20),"portalplayer",12)==0);
             if (haveramos
-#ifdef PODTHINGS_PP_BOOT
+#ifdef MODERNPOD_PP_BOOT
                 && official_once <= 0
 #endif
                ) {
@@ -488,7 +488,7 @@ void* main(void)
             printf(loader_strerror(rc));
         }
 
-#ifdef PODTHINGS_PP_BOOT
+#ifdef MODERNPOD_PP_BOOT
         /* A warm reboot need not preserve Apple's image in RAM. Reload
          * the validated image from its original, read-only partition. */
         printf("Reading Apple firmware partition...");
@@ -500,13 +500,13 @@ void* main(void)
 #endif
         /* No valid Apple image: do not retry a consumed one-shot request. */
         printf("No RetailOS detected");
-#ifdef PODTHINGS_PP_BOOT
+#ifdef MODERNPOD_PP_BOOT
         /* The consumed request must never trap the user or repeat forever.
          * Manual Hold/Menu selection retains its existing error behavior. */
-        if (boot_target == PODTHINGS_BOOT_APPLE)
+        if (boot_target == MODERNPOD_BOOT_APPLE)
         {
-            printf("Returning to PodThings OS");
-            goto load_podthings;
+            printf("Returning to ModernPod OS");
+            goto load_modernpod;
         }
 #endif
 
@@ -521,8 +521,8 @@ void* main(void)
             return (void*)DRAM_START;
         }
     } else {
-#ifdef PODTHINGS_PP_BOOT
-load_podthings:
+#ifdef MODERNPOD_PP_BOOT
+load_modernpod:
 #endif
         printf("Loading " BOOT_OS_NAME "...");
         rc=load_firmware(loadbuffer, BOOTFILE, MAX_LOADSIZE);

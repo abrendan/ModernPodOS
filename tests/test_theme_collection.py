@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GEN = runpy.run_path(str(ROOT / "scripts/generate-podthings-logo.py"))
+GEN = runpy.run_path(str(ROOT / "scripts/generate-modernpod-logo.py"))
 
 
 def bitmap_pixel(path, x, y):
@@ -20,7 +20,7 @@ def bitmap_pixel(path, x, y):
 
 class ThemeCollectionTests(unittest.TestCase):
     def test_glass_has_a_distinct_static_treatment(self):
-        folder = ROOT / "rockbox-firmware/wps/podthingsos-liquid-glass"
+        folder = ROOT / "rockbox-firmware/wps/modernpodos-liquid-glass"
         sbs = folder.with_name(folder.name + ".320x240x16.sbs").read_text()
         self.assertIn("%X(menu-backdrop.bmp)", sbs)
         # Solid status strip, visible landscape, rim and frosted playback.
@@ -68,7 +68,7 @@ class ThemeCollectionTests(unittest.TestCase):
     def test_all_presets_are_in_the_theme_catalog(self):
         listing = (ROOT / "rockbox-firmware/wps/WPSLIST").read_text()
         for name in GEN["THEMES"]:
-            self.assertEqual(listing.count(f"Name: podthingsos-{name}\n"), 1)
+            self.assertEqual(listing.count(f"Name: modernpodos-{name}\n"), 1)
 
     def test_default_alias_and_bright_palette_materials(self):
         themes = GEN["THEMES"]
@@ -79,7 +79,7 @@ class ThemeCollectionTests(unittest.TestCase):
 
     def test_volume_overlay_assets_and_selected_text_well(self):
         for name, palette in GEN["THEMES"].items():
-            folder = ROOT / f"rockbox-firmware/wps/podthingsos-{name}"
+            folder = ROOT / f"rockbox-firmware/wps/modernpodos-{name}"
             sbs = folder.with_name(folder.name + ".320x240x16.sbs").read_text()
             self.assertIn(f'%Vg({palette["accent"]},{palette["accent"]},{palette["fg"]})%Vs(gradient)', sbs)
             self.assertIn("|%Vs(clear)", sbs)
@@ -99,7 +99,7 @@ class ThemeCollectionTests(unittest.TestCase):
 
     def test_final_theme_zip_is_complete_and_non_destructive(self):
         version = (ROOT / "VERSION").read_text().strip()
-        path = ROOT / f"generated-artifacts/podthingsos-themes-{version}.zip"
+        path = ROOT / f"generated-artifacts/modernpodos-themes-{version}.zip"
         if not path.exists():
             self.skipTest("Run scripts/rockbox-theme-package.sh to validate a final ZIP")
         with zipfile.ZipFile(path) as archive:
@@ -107,24 +107,24 @@ class ThemeCollectionTests(unittest.TestCase):
             names = archive.namelist()
             self.assertFalse(any(n.endswith((".ipod", "config.cfg")) for n in names))
             self.assertIn("installer.config", names)
-            license_path = ".podthingsloader/themes/podthings-licenses/Yosemite-LICENSE.txt"
+            license_path = ".modernpodloader/themes/modernpod-licenses/Yosemite-LICENSE.txt"
             self.assertEqual(archive.read(license_path),
                              (ROOT / "assets/wallpapers/Yosemite-LICENSE.txt").read_bytes())
             for variant in GEN["THEMES"]:
-                base = f".podthingsloader/wps/podthingsos-{variant}"
-                self.assertIn(f".podthingsloader/themes/podthingsos-{variant}.cfg", names)
+                base = f".modernpodloader/wps/modernpodos-{variant}"
+                self.assertIn(f".modernpodloader/themes/modernpodos-{variant}.cfg", names)
                 for kind in ("wps", "sbs"):
                     skin = archive.read(f"{base}.{kind}").decode()
-                    source = ROOT / f"rockbox-firmware/wps/podthingsos-{variant}.320x240x16.{kind}"
+                    source = ROOT / f"rockbox-firmware/wps/modernpodos-{variant}.320x240x16.{kind}"
                     self.assertEqual(skin, source.read_text())
                     for bitmap in re.findall(r"[\w-]+\.bmp", skin):
                         self.assertIn(f"{base}/{bitmap}", names)
-                for bitmap in (ROOT / f"rockbox-firmware/wps/podthingsos-{variant}").glob("*.bmp"):
+                for bitmap in (ROOT / f"rockbox-firmware/wps/modernpodos-{variant}").glob("*.bmp"):
                     if bitmap.name.startswith("photo-"):
                         continue  # Photo skins ship in its kit, not this 320x240 ZIP.
                     self.assertEqual(archive.read(f"{base}/{bitmap.name}"), bitmap.read_bytes())
             for size in (16, 22):
-                self.assertIn(f".podthingsloader/fonts/{size}-PodThings-Sans.fnt", names)
+                self.assertIn(f".modernpodloader/fonts/{size}-ModernPod-Sans.fnt", names)
 
 
 if __name__ == "__main__":

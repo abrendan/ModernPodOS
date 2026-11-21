@@ -253,13 +253,13 @@ int show_logo_boot( void )
 {
     unsigned char version[64];
     int font_h, ver_w;
-#ifdef PODTHINGS_OS
-    snprintf(version, sizeof(version), "PodThing OS - %s - Based on Rockbox", rbversion);
+#ifdef MODERNPOD_OS
+    snprintf(version, sizeof(version), "ModernPod OS - %s - Based on Rockbox", rbversion);
 #else
     snprintf(version, sizeof(version), "Ver. %s", rbversion);
 #endif
     ver_w = font_getstringsize(version, NULL, &font_h, FONT_SYSFIXED);
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     lcd_set_background(LCD_RGBPACK(0x0e, 0x0b, 0x16));
     lcd_set_foreground(LCD_RGBPACK(0xfa, 0xf8, 0xff));
 #endif

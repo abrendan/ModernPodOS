@@ -52,7 +52,7 @@ extern void splash_progress_set_delay(long delay_ticks);
  * updates limited internally to 20 fps - call repeatedly to update progress
  */
 extern void splash_progress(int current, int total, const char *fmt, ...) ATTRIBUTE_PRINTF(3, 4);
-#if defined(PODTHINGS_OS) && defined(HAVE_LCD_COLOR) && !defined(BOOTLOADER)
+#if defined(MODERNPOD_OS) && defined(HAVE_LCD_COLOR) && !defined(BOOTLOADER)
 /* Draw the same themed card used for status messages behind confirmations. */
 void splash_draw_card(struct screen *screen, struct viewport *vp);
 void splash_set_reboot_target(const char *target);

@@ -131,7 +131,7 @@ int initSynth(struct MIDIfile * mf, char * filename, char * drumConfig)
         midi_debug("");
         midi_debug("No MIDI patchset found.");
         midi_debug("Please install the instruments.");
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         midi_debug("See the upstream MIDI documentation for more info.");
 #else
         midi_debug("See Rockbox page for more info.");

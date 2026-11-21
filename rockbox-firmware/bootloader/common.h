@@ -25,9 +25,9 @@ extern bool verbose;
 
 #include "config.h"
 
-#ifdef PODTHINGS_OS
-#define BOOT_OS_NAME "PodThings OS"
-void podthings_boot_splash(void);
+#ifdef MODERNPOD_OS
+#define BOOT_OS_NAME "ModernPod OS"
+void modernpod_boot_splash(void);
 #else
 #define BOOT_OS_NAME "Rockbox"
 #endif

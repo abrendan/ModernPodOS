@@ -39,8 +39,8 @@
 #include "statusbar-skinned.h"
 #include "wps_internals.h"
 
-#ifdef PODTHINGS_OS
-#define FAILSAFENAME "podthings_failsafe"
+#ifdef MODERNPOD_OS
+#define FAILSAFENAME "modernpod_failsafe"
 #else
 #define FAILSAFENAME "rockbox_failsafe"
 #endif

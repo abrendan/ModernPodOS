@@ -589,7 +589,7 @@ struct user_settings
     int scrollbar;    /* SCROLLBAR_* enum values */
     int scrollbar_width;
 
-#if defined(HAVE_TOUCHSCREEN) || defined(PODTHINGS_OS)
+#if defined(HAVE_TOUCHSCREEN) || defined(MODERNPOD_OS)
     int list_line_padding;
 #endif
 #if LCD_DEPTH > 1
@@ -953,11 +953,11 @@ struct user_settings
     unsigned char rwrs_file[MAX_FILENAME+1];  /* last remote-wrs */
 #endif
 #endif
-#ifdef PODTHINGS_OS
-    bool podthings_menu_branding;
-    bool podthings_wps_branding;
+#ifdef MODERNPOD_OS
+    bool modernpod_menu_branding;
+    bool modernpod_wps_branding;
     /* Appended after existing fields to preserve their plugin ABI offsets. */
-    int podthings_theme_revision;
+    int modernpod_theme_revision;
 #endif
 };
 

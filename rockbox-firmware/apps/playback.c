@@ -1959,7 +1959,7 @@ static int audio_load_albumart(struct track_info *infop,
 
         char path[MAX_PATH];
         if(global_settings.album_art ==
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
            AA_PREFER_EMBEDDED || global_settings.album_art == AA_PREFER_IMAGE_FILE
 #else
            AA_PREFER_IMAGE_FILE

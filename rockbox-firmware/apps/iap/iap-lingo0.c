@@ -296,8 +296,8 @@ void iap_handlepkt_mode0(const unsigned int len, const unsigned char *buf)
         case 0x07:
         {
             IAP_TX_INIT(0x00, 0x08);
-#ifdef PODTHINGS_OS
-            IAP_TX_PUT_STRING("PodThings OS");
+#ifdef MODERNPOD_OS
+            IAP_TX_PUT_STRING("ModernPod OS");
 #else
             IAP_TX_PUT_STRING("ROCKBOX");
 #endif

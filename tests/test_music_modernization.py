@@ -14,7 +14,7 @@ class MusicModernizationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         folder = Path(cls.temp.name)
-        body = re.sub(r'^#include .*\n', '', (APPS / "podthings_music.c").read_text(),
+        body = re.sub(r'^#include .*\n', '', (APPS / "modernpod_music.c").read_text(),
                       flags=re.M)
         (folder / "music-ui-under-test.c").write_text(body)
         cls.exe = folder / "music-ui"
@@ -33,9 +33,9 @@ class MusicModernizationTests(unittest.TestCase):
                      "enable_history", "decline_history"):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
                 folder = Path(tmp)
-                (folder / ".podthingsloader").mkdir()
+                (folder / ".modernpodloader").mkdir()
                 (folder / "Music").mkdir()
-                sentinel = folder / ".podthingsloader/recent-album-a.m3u8"
+                sentinel = folder / ".modernpodloader/recent-album-a.m3u8"
                 sentinel.write_bytes(b"current-playback\n")
                 for name in ("A1", "A2", "B1", "B2", "C1"):
                     if case != "missing" or name != "A2":
@@ -51,7 +51,7 @@ class MusicModernizationTests(unittest.TestCase):
         self.assertIn("Continue Listening", root)
         self.assertIn("last_db_selection = tc->selected_item", root)
         self.assertIn("tc->selected_item = last_db_selection", root)
-        self.assertIn("tagtree_podthings_root(tc, menu_id)", root)
+        self.assertIn("tagtree_modernpod_root(tc, menu_id)", root)
         browser_routes = root[root.index("case GO_TO_DBBROWSER:",
                               root.index("void root_menu(void)")):
                               root.index("global_status.last_browser = previous_browser = next_screen")]
@@ -68,27 +68,27 @@ class MusicModernizationTests(unittest.TestCase):
     def test_installed_library_config_is_rebranded_not_custom_config(self):
         import runpy
         import zipfile
-        package = runpy.run_path(str(ROOT / "scripts/brand-podthings-package.py"))["package"]
+        package = runpy.run_path(str(ROOT / "scripts/brand-modernpod-package.py"))["package"]
         with tempfile.TemporaryDirectory() as tmp:
             source, out = Path(tmp) / "in.zip", Path(tmp) / "out.zip"
             custom = b"custom library preferences\n"
             with zipfile.ZipFile(source, "w") as z:
-                z.writestr(".podthingsloader/podthingsos.ipod", b"fixture")
-                z.writestr(".podthingsloader/tagnavi.config", (APPS / "tagnavi.config").read_bytes())
-                z.writestr(".podthingsloader/tagnavi_user.config", custom)
+                z.writestr(".modernpodloader/modernpodos.ipod", b"fixture")
+                z.writestr(".modernpodloader/tagnavi.config", (APPS / "tagnavi.config").read_bytes())
+                z.writestr(".modernpodloader/tagnavi_user.config", custom)
             package(source, out)
             with zipfile.ZipFile(out) as z:
-                config = z.read(".podthingsloader/tagnavi.config")
+                config = z.read(".modernpodloader/tagnavi.config")
                 self.assertTrue(config.startswith(b"#! rockbox/tagbrowser/2.0\n"))
                 self.assertNotIn(b"/.rockbox/", config)
                 self.assertIn(b'"Music Library"', config)
                 self.assertIn(b'"A-Z Jump"', config)
-                self.assertEqual(z.read(".podthingsloader/tagnavi_user.config"), custom)
+                self.assertEqual(z.read(".modernpodloader/tagnavi_user.config"), custom)
 
     def test_library_root_switch_preserves_same_view_and_resets_other_views(self):
         from test_ipod_battery import function
         actual = function((APPS / "tagtree.c").read_text(),
-                          "int tagtree_podthings_root(")
+                          "int tagtree_modernpod_root(")
         shim = r"""
 #include <assert.h>
 #include <string.h>
@@ -105,17 +105,17 @@ static void core_unpin(int h){assert(h==1);--pinned;}
         main = r"""
 int main(void) {
  struct tree_context c={3,17,5,2};
- assert(tagtree_podthings_root(&c,"main")==0);
+ assert(tagtree_modernpod_root(&c,"main")==0);
  assert(c.dirlevel==3 && c.selected_item==17 && max_history_level==4 && !pinned);
- assert(tagtree_podthings_root(&c,"a2z")==1);
+ assert(tagtree_modernpod_root(&c,"a2z")==1);
  assert(c.dirlevel==0 && c.selected_item==0 && c.currtable==TABLE_ROOT);
  assert(c.currextra==1 && rootmenu==1 && !max_history_level && !pinned);
  c.dirlevel=2;c.selected_item=6;max_history_level=2;
- assert(tagtree_podthings_root(&c,"a2z")==0);
+ assert(tagtree_modernpod_root(&c,"a2z")==0);
  assert(c.dirlevel==2 && c.selected_item==6 && max_history_level==2);
- assert(tagtree_podthings_root(&c,"missing")==-1 && rootmenu==1 && !pinned);
+ assert(tagtree_modernpod_root(&c,"missing")==-1 && rootmenu==1 && !pinned);
  assert(c.dirlevel==2 && c.selected_item==6);
- assert(tagtree_podthings_root(&c,"search")==1 && rootmenu==2 && !pinned);
+ assert(tagtree_modernpod_root(&c,"search")==1 && rootmenu==2 && !pinned);
  assert(!c.dirlevel && !c.selected_item);
  return 0;
 }

@@ -115,7 +115,7 @@ void ramdisk_get_info(IF_MD(int drive,) struct storage_info *info)
     info->revision="0.00";
 
     /* vendor field, need better name? */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     info->vendor="PTOS";
 #else
     info->vendor="Rockbox";

@@ -12,10 +12,10 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/stat.h>
-#include "podthings_itunesdb.h"
+#include "modernpod_itunesdb.h"
 
 #define MAX_PATH 260
-#define ROCKBOX_DIR "/.podthingsloader"
+#define ROCKBOX_DIR "/.modernpodloader"
 #define HZ 100
 #define CONTEXT_STD 0
 #define TIMEOUT_NOBLOCK 0
@@ -268,7 +268,7 @@ int main(int argc, char **argv)
     if (!strcmp(scenario, "size_limit")) current_pl.max_playlist_size = 1;
     if (!strcmp(scenario, "party")) { global_settings.party_mode = true; audio_active = 1; }
 
-    bool ret = podthings_itunes_playlists();
+    bool ret = modernpod_itunes_playlists();
     assert(ret == (expect_play || !strcmp(scenario, "wps")));
     assert(active_allocs == 0);
     if (expect_play)

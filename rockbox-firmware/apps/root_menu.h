@@ -64,7 +64,7 @@ enum {
     GO_TO_PLAYLIST_VIEWER,
     GO_TO_SYSTEM_SCREEN,
     GO_TO_SHORTCUTMENU,
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     /* Append only: saved start-screen values above must not change. */
     GO_TO_MUSIC,
     GO_TO_RECENT_ALBUMS,

@@ -21,7 +21,7 @@
 
 #include "version.h"
 #include "plugin.h"
-#include "lib/podthings_branding.h"
+#include "lib/modernpod_branding.h"
 #include "lang_enum.h"
 
 /* matches struct in powermgmt.h */

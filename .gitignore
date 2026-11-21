@@ -20,7 +20,7 @@ htmlcov/
 *.su
 *.pyc
 __pycache__/
-/rockbox-firmware/fonts/*-PodThings-Sans.bdf
+/rockbox-firmware/fonts/*-*-Sans.bdf
 
 # Local tools, caches and editor state (not source dependencies)
 /.local/

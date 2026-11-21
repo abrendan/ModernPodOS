@@ -1,14 +1,16 @@
 # Reboot to Official Firmware
 
-This feature is implemented for the ATA-based Video 5G and Classic 6G only.
+This feature is implemented for Video 5G, Classic 6G and Photo/Color.
+Photo's physical Apple handoff remains unconfirmed.
 The Nano 3G uses NAND storage and needs its own one-time boot handoff; the
 Settings option is intentionally absent there. Removing a device's release
 labels does not add this missing hardware-specific implementation.
 
 In **Settings**, select **Reboot to Official Firmware** and confirm.
-This requests Apple's firmware for one boot only. PodThings OS remains the
-normal default: after a full reset/reboot from Apple firmware, with no
-boot-selection buttons held, PodThings OS should start again.
+This requests Apple's firmware for one boot only, without changing the saved
+default. If ModernPod OS is your default, it should start again after a full
+reset/reboot from Apple firmware with no boot-selection buttons held. If you
+selected a different default, that saved choice still applies.
 
 Waking from sleep or resuming Apple's hibernation is not a full reboot.
 The existing hold-switch, button-selection, recovery, and hibernation
@@ -17,8 +19,9 @@ behaviors have not been replaced.
 ## Requirements and update safety
 
 - Use matching firmware and bootloader for your exact model, with support for
-  the one-time handoff protocol.
-  The protocol was introduced in 0.4; pre-0.4 bootloaders do not understand it.
+  the one-time handoff protocol. The renamed installation layout requires a
+  ModernPod OS 0.10.0 bootloader on every model; older loaders cannot find it.
+  See [migration](MIGRATION.md) before updating an existing installation.
 - Apple's original firmware must still be installed and usable. This package
   does not contain, reinstall, patch, or restore Apple's proprietary firmware.
 - On Video 5G, the normal original-firmware path is reused: `apple_os.ipod`
@@ -44,7 +47,7 @@ behaviors have not been replaced.
 ## One-shot behavior and failure handling
 
 The firmware writes a validated request to
-`/.podthingsloader/boot-official-once`, synchronizes it, and uses the normal
+`/.modernpodloader/boot-official-once`, synchronizes it, and uses the normal
 clean-reboot flow to stop audio/recording and save settings/bookmarks.
 If that flow returns without rebooting (for example, a busy database), the
 firmware removes the request instead.
@@ -61,12 +64,12 @@ it is never treated as permission for repeated successful Apple boots.
 Even when Apple firmware fails to load or fails the disk-compatibility check,
 a successfully consumed request is already gone. A subsequent normal full
 reboot therefore does not repeat that request.
-The Video 0.8.1 loader returns to PodThings OS after a failed **one-time**
+The Video 0.8.1 loader returns to ModernPod OS after a failed **one-time**
 Apple request rather than stopping at its boot screen. Manual Hold/Menu
 selection retains its usual behavior.
 
 Do not use the action on an older bootloader: it will ignore the request.
-If this happened, remove `/.podthingsloader/boot-official-once` before updating
+If this happened, remove `/.modernpodloader/boot-official-once` before updating
 the bootloader, to avoid a delayed, unexpected original-firmware boot.
 
 ## Verification
@@ -85,7 +88,7 @@ On each physical model, verify:
 1. Cancelling the confirmation leaves playback and normal boot unchanged.
 2. Confirming the action saves state and reaches working Apple firmware.
 3. The request file is absent after that handoff.
-4. A full reboot without boot-selection buttons returns to PodThings OS.
+4. A full reboot without boot-selection buttons returns to ModernPod OS.
 5. Repeating the menu action permits one further Apple boot, not a new default.
 6. Normal hold/Menu selection, USB/disk recovery, charging, and shutdown
    still work.

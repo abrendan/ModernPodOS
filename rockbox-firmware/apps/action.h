@@ -379,8 +379,8 @@ enum {
     ACTION_USB_HID_MOUSE_WHEEL_SCROLL_DOWN,
     ACTION_USB_HID_LAST, /* Place holder */
 
-#ifdef PODTHINGS_OS
-    ACTION_WPS_PODTHINGS_SCRUB,
+#ifdef MODERNPOD_OS
+    ACTION_WPS_MODERNPOD_SCRUB,
 #endif
     LAST_ACTION_PLACEHOLDER, /* custom actions should be this + something */
 };

@@ -47,12 +47,12 @@ open_plugin.c
 onplay.c
 playlist.c
 playlist_catalog.c
-#ifdef PODTHINGS_OS
-podthings_itunes.c
-podthings_itunesdb.c
-podthings_music.c
-podthings_artwork.c
-podthings_scrub.c
+#ifdef MODERNPOD_OS
+modernpod_itunes.c
+modernpod_itunesdb.c
+modernpod_music.c
+modernpod_artwork.c
+modernpod_scrub.c
 #endif
 playlist_viewer.c
 plugin.c

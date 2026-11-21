@@ -13,7 +13,7 @@
 #include <stdarg.h>
 #define MAX_PATH 260
 #define HZ 100
-#define ROCKBOX_DIR "/.podthingsloader"
+#define ROCKBOX_DIR "/.modernpodloader"
 #define PLUGIN_DEMOS_DIR ROCKBOX_DIR "/rocks/demos"
 #define FILE_ATTR_MASK 0xff00
 #define FILE_ATTR_AUDIO 0x0300
@@ -159,7 +159,7 @@ static void playlist_start(int index,unsigned long elapsed,unsigned long offset)
 static int plugin_load(const char *path,const void *arg)
 {
     assert(!strcmp(path,PLUGIN_DEMOS_DIR "/pictureflow.rock"));
-    assert(!arg || !strcmp(arg,"podthings:album"));
+    assert(!arg || !strcmp(arg,"modernpod:album"));
     return PLUGIN_GOTO_WPS;
 }
 static int do_menu(const struct menu_item_ex *menu,int *selection,void *a,bool b)
@@ -208,15 +208,15 @@ int main(int argc,char **argv)
     songs[2]=(struct song){"/Music/A1.mp3","A","Artist A",30,1,1};
     songs[3]=(struct song){"/Music/B1.mp3","B","Artist B",20,1,1};
     songs[4]=(struct song){"/Music/C1.mp3","C","Artist C",0,1,1};
-    assert(podthings_music_menu(NULL)==GO_TO_COVER_FLOW);
-    assert(podthings_extras_menu(NULL)==GO_TO_FILEBROWSER);
-    assert(podthings_coverflow(NULL)==GO_TO_WPS);
-    assert(podthings_coverflow_wps_return(GO_TO_PREVIOUS_BROWSER)==GO_TO_COVER_FLOW);
-    assert(podthings_coverflow(NULL)==GO_TO_WPS);
-    assert(podthings_coverflow_wps_return(GO_TO_PREVIOUS)==GO_TO_COVER_FLOW);
-    assert(podthings_coverflow_wps_return(GO_TO_MUSIC)==GO_TO_MUSIC);
-    assert(podthings_coverflow_wps_return(GO_TO_PREVIOUS)==GO_TO_PREVIOUS);
-    usable=false;assert(podthings_coverflow(NULL)==GO_TO_PREVIOUS);usable=true;
+    assert(modernpod_music_menu(NULL)==GO_TO_COVER_FLOW);
+    assert(modernpod_extras_menu(NULL)==GO_TO_FILEBROWSER);
+    assert(modernpod_coverflow(NULL)==GO_TO_WPS);
+    assert(modernpod_coverflow_wps_return(GO_TO_PREVIOUS_BROWSER)==GO_TO_COVER_FLOW);
+    assert(modernpod_coverflow(NULL)==GO_TO_WPS);
+    assert(modernpod_coverflow_wps_return(GO_TO_PREVIOUS)==GO_TO_COVER_FLOW);
+    assert(modernpod_coverflow_wps_return(GO_TO_MUSIC)==GO_TO_MUSIC);
+    assert(modernpod_coverflow_wps_return(GO_TO_PREVIOUS)==GO_TO_PREVIOUS);
+    usable=false;assert(modernpod_coverflow(NULL)==GO_TO_PREVIOUS);usable=true;
     if (!strcmp(scenario,"empty"))
         for(int i=0;i<song_count;++i) songs[i].stamp=0;
     if (!strcmp(scenario,"enable_history") || !strcmp(scenario,"decline_history"))
@@ -224,7 +224,7 @@ int main(int argc,char **argv)
     if (!strcmp(scenario,"size_limit")) playlist.max_playlist_size=1;
     if (!strcmp(scenario,"party")) global_settings.party_mode=true;
     if (!strcmp(scenario,"shuffle")) global_settings.playlist_shuffle=true;
-    int ret=podthings_recent_albums(NULL);
+    int ret=modernpod_recent_albums(NULL);
     bool playing=!strcmp(scenario,"play") || !strcmp(scenario,"enable_history") ||
                  !strcmp(scenario,"shuffle") || !strcmp(scenario,"missing");
     assert(ret==(playing ? GO_TO_WPS : GO_TO_PREVIOUS));

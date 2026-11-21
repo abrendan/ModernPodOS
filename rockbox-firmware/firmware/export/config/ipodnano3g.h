@@ -215,10 +215,10 @@
 #define FIRMWARE_OFFSET_FILE_DATA 8
 
 #define BOOTFILE_EXT "ipod"
-/* Experimental PodThings OS target. Keep the upstream NAND validation gate. */
-#define PODTHINGS_OS 1
-#define BOOTFILE "podthingsos." BOOTFILE_EXT
-#define BOOTDIR "/.podthingsloader"
+/* Experimental ModernPod OS target. Keep the upstream NAND validation gate. */
+#define MODERNPOD_OS 1
+#define BOOTFILE "modernpodos." BOOTFILE_EXT
+#define BOOTDIR "/.modernpodloader"
 
 #define HAVE_HARDWARE_CLICK
 

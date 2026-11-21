@@ -1038,8 +1038,8 @@ void iap_handlepkt_mode4(const unsigned int len, const unsigned char *buf)
              * Should it be Volume Name?
              */
         {
-#ifdef PODTHINGS_OS
-            char ipod_name[32] = "PodThings OS";
+#ifdef MODERNPOD_OS
+            char ipod_name[32] = "ModernPod OS";
 #else
             char ipod_name[32] = "Rockbox";
 #endif

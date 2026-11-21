@@ -4,9 +4,9 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version="${PODTHINGS_VERSION:-$(cat "$root/VERSION")}"
-python3 "$root/scripts/generate-podthings-logo.py"
-read -ra variants <<< "$(python3 -c "import runpy; print(' '.join(runpy.run_path('$root/scripts/generate-podthings-logo.py')['THEMES']))")"
+version="${MODERNPOD_VERSION:-$(cat "$root/VERSION")}"
+python3 "$root/scripts/generate-modernpod-logo.py"
+read -ra variants <<< "$(python3 -c "import runpy; print(' '.join(runpy.run_path('$root/scripts/generate-modernpod-logo.py')['THEMES']))")"
 for target in ipodvideo ipod6g ipodnano3g; do
     parser="$root/generated-artifacts/rockbox/$target-checkwps/checkwps.$target"
     # Incremental rebuild is essential when the fork adds a skin tag. Merely
@@ -15,14 +15,14 @@ for target in ipodvideo ipod6g ipodnano3g; do
     bash "$root/scripts/rockbox-build.sh" "$target" checkwps
 done
 
-stage="$root/generated-artifacts/podthings-theme-package"
-archive="$root/generated-artifacts/podthingsos-themes-$version.zip"
-mkdir -p "$stage/.podthingsloader"/{wps,themes,fonts,icons,backdrops}
+stage="$root/generated-artifacts/modernpod-theme-package"
+archive="$root/generated-artifacts/modernpodos-themes-$version.zip"
+mkdir -p "$stage/.modernpodloader"/{wps,themes,fonts,icons,backdrops}
 (
     cd "$root/generated-artifacts/rockbox/ipodvideo-checkwps"
     "$root/rockbox-firmware/wps/wpsbuild.pl" \
         --root="$root/rockbox-firmware" --modelname=ipodvideo \
-        --tempdir="$stage/.podthingsloader" --rbdir=.podthingsloader \
+        --tempdir="$stage/.modernpodloader" --rbdir=.modernpodloader \
         "$root/rockbox-firmware/wps/WPSLIST" -DIPOD_VIDEO
 )
 # Check the installed filenames: source filenames have resolution suffixes,
@@ -30,24 +30,24 @@ mkdir -p "$stage/.podthingsloader"/{wps,themes,fonts,icons,backdrops}
 for target in ipodvideo ipod6g ipodnano3g; do
     parser="$root/generated-artifacts/rockbox/$target-checkwps/checkwps.$target"
     for variant in "${variants[@]}"; do
-        "$parser" "$stage/.podthingsloader/wps/podthingsos-$variant."{wps,sbs}
+        "$parser" "$stage/.modernpodloader/wps/modernpodos-$variant."{wps,sbs}
     done
 done
 for variant in "${variants[@]}"; do
-    cmp "$root/rockbox-firmware/wps/podthingsos-$variant.320x240x16.wps" \
-        "$stage/.podthingsloader/wps/podthingsos-$variant.wps"
-    test -s "$stage/.podthingsloader/themes/podthingsos-$variant.cfg"
-    cmp "$root/rockbox-firmware/wps/podthingsos-$variant.320x240x16.sbs" \
-        "$stage/.podthingsloader/wps/podthingsos-$variant.sbs"
-    for image in "$root/rockbox-firmware/wps/podthingsos-$variant/"*.bmp; do
+    cmp "$root/rockbox-firmware/wps/modernpodos-$variant.320x240x16.wps" \
+        "$stage/.modernpodloader/wps/modernpodos-$variant.wps"
+    test -s "$stage/.modernpodloader/themes/modernpodos-$variant.cfg"
+    cmp "$root/rockbox-firmware/wps/modernpodos-$variant.320x240x16.sbs" \
+        "$stage/.modernpodloader/wps/modernpodos-$variant.sbs"
+    for image in "$root/rockbox-firmware/wps/modernpodos-$variant/"*.bmp; do
         [[ "${image##*/}" == photo-* ]] && continue # Native Photo assets are not installed here.
-        cmp "$image" "$stage/.podthingsloader/wps/podthingsos-$variant/$(basename "$image")"
+        cmp "$image" "$stage/.modernpodloader/wps/modernpodos-$variant/$(basename "$image")"
     done
 done
-test -s "$stage/.podthingsloader/fonts/22-PodThings-Sans.fnt"
-test -s "$stage/.podthingsloader/fonts/16-PodThings-Sans.fnt"
+test -s "$stage/.modernpodloader/fonts/22-ModernPod-Sans.fnt"
+test -s "$stage/.modernpodloader/fonts/16-ModernPod-Sans.fnt"
 
-licenses="$stage/.podthingsloader/themes/podthings-licenses"
+licenses="$stage/.modernpodloader/themes/modernpod-licenses"
 mkdir -p "$licenses"
 cp "$root/rockbox-firmware/docs/COPYING" "$licenses/GPL-2.0.txt"
 cp "$root/rockbox-firmware/fonts/COPYING" "$licenses/fonts-COPYING.txt"
@@ -59,10 +59,10 @@ python3 "$root/scripts/installer_config.py" themes "$version" "$stage/installer.
 rm -f "$archive"
 members=()
 for variant in "${variants[@]}"; do
-    members+=(".podthingsloader/themes/podthingsos-$variant.cfg"
-              ".podthingsloader/wps/podthingsos-$variant.wps"
-              ".podthingsloader/wps/podthingsos-$variant.sbs")
-    for image in "$stage/.podthingsloader/wps/podthingsos-$variant/"*.bmp; do
+    members+=(".modernpodloader/themes/modernpodos-$variant.cfg"
+              ".modernpodloader/wps/modernpodos-$variant.wps"
+              ".modernpodloader/wps/modernpodos-$variant.sbs")
+    for image in "$stage/.modernpodloader/wps/modernpodos-$variant/"*.bmp; do
         [[ "${image##*/}" == photo-* ]] && continue # 220x176 assets belong in the Photo kit.
         members+=("${image#"$stage/"}")
     done
@@ -72,8 +72,8 @@ done
     zip -q "$archive" \
         installer.config \
         "${members[@]}" \
-        .podthingsloader/fonts/22-PodThings-Sans.fnt \
-        .podthingsloader/fonts/16-PodThings-Sans.fnt \
-        .podthingsloader/themes/podthings-licenses/*
+        .modernpodloader/fonts/22-ModernPod-Sans.fnt \
+        .modernpodloader/fonts/16-ModernPod-Sans.fnt \
+        .modernpodloader/themes/modernpod-licenses/*
 )
 printf 'Theme-only pack: %s\n' "$archive"

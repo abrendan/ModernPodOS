@@ -34,7 +34,7 @@ bool storage_disk_is_active(void);
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
-#include "podthings_boot.h"
+#include "modernpod_boot.h"
 static int fail_write, fail_rename, fail_flush;
 ssize_t injected_write(int fd, const void *data, size_t n)
 { return write(fd, data, fail_write ? n - 1 : n); }
@@ -52,71 +52,71 @@ static void corrupt(const char *text)
 }
 int main(void)
 {
-    assert(podthings_boot_default() == PODTHINGS_BOOT_OS);
+    assert(modernpod_boot_default() == MODERNPOD_BOOT_OS);
     for (int target = 0; target < 3; target++)
     {
-        assert(podthings_set_boot_default(target));
-        assert(podthings_boot_default() == target);
-        assert(podthings_boot_resolve(target,false,0,0) == target);
-        assert(podthings_boot_resolve(target,true,0,0) ==
-               (target == 0 ? PODTHINGS_BOOT_APPLE : PODTHINGS_BOOT_OS));
-        assert(podthings_boot_resolve(target,false,1,0) == PODTHINGS_BOOT_APPLE);
-        assert(podthings_boot_resolve(target,false,0,1) == PODTHINGS_BOOT_ROCKBOX);
-        assert(podthings_boot_resolve(target,false,-1,0) == PODTHINGS_BOOT_OS);
-        assert(podthings_boot_resolve(target,false,0,-1) == PODTHINGS_BOOT_OS);
-        assert(podthings_boot_resolve(target,false,1,1) == PODTHINGS_BOOT_OS);
+        assert(modernpod_set_boot_default(target));
+        assert(modernpod_boot_default() == target);
+        assert(modernpod_boot_resolve(target,false,0,0) == target);
+        assert(modernpod_boot_resolve(target,true,0,0) ==
+               (target == 0 ? MODERNPOD_BOOT_APPLE : MODERNPOD_BOOT_OS));
+        assert(modernpod_boot_resolve(target,false,1,0) == MODERNPOD_BOOT_APPLE);
+        assert(modernpod_boot_resolve(target,false,0,1) == MODERNPOD_BOOT_ROCKBOX);
+        assert(modernpod_boot_resolve(target,false,-1,0) == MODERNPOD_BOOT_OS);
+        assert(modernpod_boot_resolve(target,false,0,-1) == MODERNPOD_BOOT_OS);
+        assert(modernpod_boot_resolve(target,false,1,1) == MODERNPOD_BOOT_OS);
         if (target)
         {
-            assert(podthings_boot_resolve(target,true,1,0) == PODTHINGS_BOOT_OS);
-            assert(podthings_boot_resolve(target,true,0,1) == PODTHINGS_BOOT_OS);
+            assert(modernpod_boot_resolve(target,true,1,0) == MODERNPOD_BOOT_OS);
+            assert(modernpod_boot_resolve(target,true,0,1) == MODERNPOD_BOOT_OS);
         }
     }
-    assert(!podthings_set_boot_default(-1));
-    assert(!podthings_set_boot_default(3));
-    assert(podthings_boot_default() == 2);
+    assert(!modernpod_set_boot_default(-1));
+    assert(!modernpod_set_boot_default(3));
+    assert(modernpod_boot_default() == 2);
     fail_write = 1;
-    assert(!podthings_set_boot_default(1));
+    assert(!modernpod_set_boot_default(1));
     fail_write = 0;
-    assert(podthings_boot_default() == 2); /* No truncation on partial write. */
+    assert(modernpod_boot_default() == 2); /* No truncation on partial write. */
     fail_rename = 1;
-    assert(!podthings_set_boot_default(1));
+    assert(!modernpod_set_boot_default(1));
     fail_rename = 0;
-    assert(podthings_boot_default() == 2);
+    assert(modernpod_boot_default() == 2);
     fail_flush = 1;
-    assert(!podthings_set_boot_default(1));
+    assert(!modernpod_set_boot_default(1));
     fail_flush = 0;
     const char *bad[] = {"", "1", "2\nx", "3\n", "-1", "apple\n", "1x"};
     for (unsigned i=0; i<sizeof(bad)/sizeof(*bad); i++)
     {
         corrupt(bad[i]);
-        assert(podthings_boot_default() == PODTHINGS_BOOT_OS);
+        assert(modernpod_boot_default() == MODERNPOD_BOOT_OS);
     }
     /* A one-time handoff does not overwrite the persistent default. */
-    assert(podthings_set_boot_default(2));
-    assert(podthings_request_official_boot());
-    assert(podthings_consume_official_boot() == 1);
-    assert(podthings_consume_official_boot() == 0);
-    assert(podthings_boot_default() == 2);
-    assert(podthings_request_rockbox_boot());
-    assert(podthings_consume_rockbox_boot() == 1);
-    assert(podthings_consume_rockbox_boot() == 0);
-    assert(podthings_boot_default() == 2);
-    assert(podthings_request_disk_boot());
-    assert(podthings_consume_disk_boot() == 1);
-    assert(podthings_consume_disk_boot() == 0);
-    assert(podthings_boot_default() == 2);
+    assert(modernpod_set_boot_default(2));
+    assert(modernpod_request_official_boot());
+    assert(modernpod_consume_official_boot() == 1);
+    assert(modernpod_consume_official_boot() == 0);
+    assert(modernpod_boot_default() == 2);
+    assert(modernpod_request_rockbox_boot());
+    assert(modernpod_consume_rockbox_boot() == 1);
+    assert(modernpod_consume_rockbox_boot() == 0);
+    assert(modernpod_boot_default() == 2);
+    assert(modernpod_request_disk_boot());
+    assert(modernpod_consume_disk_boot() == 1);
+    assert(modernpod_consume_disk_boot() == 0);
+    assert(modernpod_boot_default() == 2);
     for(int target=0;target<3;target++) {
-        assert(podthings_boot_resolve_disk(target,false,0,0,1)==PODTHINGS_BOOT_DISK);
-        assert(podthings_boot_resolve_disk(target,false,1,0,1)==PODTHINGS_BOOT_OS);
-        assert(podthings_boot_resolve_disk(target,false,0,1,1)==PODTHINGS_BOOT_OS);
-        assert(podthings_boot_resolve_disk(target,false,0,0,-1)==PODTHINGS_BOOT_OS);
-        assert(podthings_boot_resolve_disk(target,true,0,0,1)==
-               (target ? PODTHINGS_BOOT_OS : PODTHINGS_BOOT_DISK));
+        assert(modernpod_boot_resolve_disk(target,false,0,0,1)==MODERNPOD_BOOT_DISK);
+        assert(modernpod_boot_resolve_disk(target,false,1,0,1)==MODERNPOD_BOOT_OS);
+        assert(modernpod_boot_resolve_disk(target,false,0,1,1)==MODERNPOD_BOOT_OS);
+        assert(modernpod_boot_resolve_disk(target,false,0,0,-1)==MODERNPOD_BOOT_OS);
+        assert(modernpod_boot_resolve_disk(target,true,0,0,1)==
+               (target ? MODERNPOD_BOOT_OS : MODERNPOD_BOOT_DISK));
     }
     int disk=open(TEST_ROOT "/boot-disk-once",O_WRONLY|O_CREAT|O_TRUNC,0600);
     assert(disk>=0 && write(disk,"bad",3)==3 && !close(disk));
-    assert(podthings_consume_disk_boot()==-1);
-    assert(podthings_consume_disk_boot()==0);
+    assert(modernpod_consume_disk_boot()==-1);
+    assert(modernpod_consume_disk_boot()==0);
     return 0;
 }
 """)
@@ -126,7 +126,7 @@ int main(void)
                 "-fsanitize=undefined", "-DHAVE_STORAGE_FLUSH",
                 f'-DTEST_ROOT="{out}"', f"-I{out}",
                 f"-I{ROOT / 'rockbox-firmware/firmware/export'}",
-                str(ROOT / "rockbox-firmware/firmware/common/podthings_boot.c"),
+                str(ROOT / "rockbox-firmware/firmware/common/modernpod_boot.c"),
                 str(out / "test.c"), "-o", str(exe)
             ], check=True)
             subprocess.run([str(exe)], check=True, timeout=10)
@@ -134,7 +134,7 @@ int main(void)
     def test_bootloaders_use_explicit_stock_path_and_fallback(self):
         for filename in ("ipod.c", "ipod-s5l87xx.c"):
             text = (ROOT / "rockbox-firmware/bootloader" / filename).read_text()
-            self.assertIn("podthings_boot_resolve_disk(", text)
+            self.assertIn("modernpod_boot_resolve_disk(", text)
             stock = text.index('load_firmware(loadbuffer, "/.rockbox/rockbox.ipod"')
             own = text.index("load_firmware(loadbuffer, BOOTFILE", stock)
             self.assertLess(stock, own)
@@ -149,7 +149,7 @@ int main(void)
         self.assertIn('rockbox ? 3 : 2', text)
         self.assertIn('&reboot_official_item,\n          &reboot_rockbox_item', text)
         self.assertRegex(text, r'&change_theme_item,\s*&display_menu,\s*'
-                         r'&podthings_branding_settings,\s*&theme_menu')
+                         r'&modernpod_branding_settings,\s*&theme_menu')
         self.assertIn('"Show Branding on Menu"', text)
         self.assertIn('"Show Branding on Now Playing"', text)
         menu = (ROOT / "rockbox-firmware/apps/menu.c").read_text()
@@ -165,14 +165,14 @@ int main(void)
             self.assertIn("#if defined(IPOD_VIDEO) || defined(IPOD_COLOR)\n"
                           "          &reboot_disk_item,\n#endif", body)
         s5l = (ROOT / "rockbox-firmware/bootloader/ipod-s5l87xx.c").read_text()
-        disk = s5l.split("if (boot_target == PODTHINGS_BOOT_DISK)", 1)[1].split(
-            "if (boot_target == PODTHINGS_BOOT_APPLE)", 1)[0]
+        disk = s5l.split("if (boot_target == MODERNPOD_BOOT_DISK)", 1)[1].split(
+            "if (boot_target == MODERNPOD_BOOT_APPLE)", 1)[0]
         self.assertNotIn("usb_mode()", disk)
         self.assertNotIn("kernel_launch_onb()", disk)
         self.assertIn('printf("Apple Disk Mode unavailable")', disk)
-        self.assertIn("goto load_podthings", disk)
+        self.assertIn("goto load_modernpod", disk)
         video = (ROOT / "rockbox-firmware/bootloader/ipod.c").read_text()
-        disk = video.split("if (boot_target == PODTHINGS_BOOT_DISK)", 1)[1].split(
-            "if (boot_target == PODTHINGS_BOOT_APPLE)", 1)[0]
+        disk = video.split("if (boot_target == MODERNPOD_BOOT_DISK)", 1)[1].split(
+            "if (boot_target == MODERNPOD_BOOT_APPLE)", 1)[0]
         self.assertIn('"diskmode\\0\\0hotstuff\\0\\0\\1"', disk)
         self.assertIn("system_reboot()", disk)

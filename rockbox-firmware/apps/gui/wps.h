@@ -49,8 +49,8 @@ void wps_do_action(enum wps_do_action_type, bool updatewps);
 #define wps_do_playpause(update) wps_do_action(WPS_PLAYPAUSE, update)
 
 struct wps_state *get_wps_state(void);
-#ifdef PODTHINGS_OS
-bool podthings_scrub_active(void);
+#ifdef MODERNPOD_OS
+bool modernpod_scrub_active(void);
 #endif
 
 /* in milliseconds */

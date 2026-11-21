@@ -12,7 +12,7 @@ SOURCE = ROOT / "rockbox-firmware/firmware/target/arm/s5l8702/ipod6g/storage_ata
 
 class ClassicBootSleepTests(unittest.TestCase):
     def test_nano_consumption_commits_ftl_without_ata_sleep(self):
-        actual = function((ROOT / "rockbox-firmware/firmware/common/podthings_boot.c").read_text(),
+        actual = function((ROOT / "rockbox-firmware/firmware/common/modernpod_boot.c").read_text(),
                           "static bool cancel_request(const char *path)")
         shim = r"""
 #include <assert.h>
@@ -91,7 +91,7 @@ int main(void) {
             subprocess.run([str(exe)], check=True, timeout=5)
 
     def test_video_protocol_never_sleeps_and_rejects_failed_barrier(self):
-        actual = function((ROOT / "rockbox-firmware/firmware/common/podthings_boot.c").read_text(),
+        actual = function((ROOT / "rockbox-firmware/firmware/common/modernpod_boot.c").read_text(),
                           "static bool cancel_request(const char *path)")
         shim = r"""
 #include <assert.h>
@@ -204,7 +204,7 @@ int main(void) {
 
     def test_bootloader_is_quiet_and_second_barrier_is_conditional(self):
         source = (ROOT / "rockbox-firmware/bootloader/ipod-s5l87xx.c").read_text()
-        once = source[source.index("if (boot_target == PODTHINGS_BOOT_APPLE)"):]
+        once = source[source.index("if (boot_target == MODERNPOD_BOOT_APPLE)"):]
         self.assertIn("if (storage_disk_is_active())\n            ata_sleepnow();", once)
         for target in ("ipod-s5l87xx.c", "ipod.c"):
             text = (ROOT / "rockbox-firmware/bootloader" / target).read_text()

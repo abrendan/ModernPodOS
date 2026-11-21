@@ -47,9 +47,9 @@
 #include "bookmark.h"
 #include "root_menu.h"
 #include "general.h"
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #include "menu.h"
-#include "podthings_itunes.h"
+#include "modernpod_itunes.h"
 #endif
 
 /* Use for recursive directory search */
@@ -390,13 +390,13 @@ bool catalog_view_playlists(void)
     if ((browser_status & CATBROWSE_CATVIEW) == CATBROWSE_CATVIEW)
         return false;
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     MENUITEM_STRINGLIST(sources, ID2P(LANG_PLAYLISTS), NULL,
                         "Saved Playlists", "iTunes Playlists");
     switch (do_menu(&sources, NULL, NULL, false))
     {
         case 0: break;
-        case 1: return podthings_itunes_playlists();
+        case 1: return modernpod_itunes_playlists();
         default: return false;
     }
 #endif

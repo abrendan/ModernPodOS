@@ -10,32 +10,32 @@ disk capacity alone is not sufficient.
 ## Back up first
 
 Back up the accessible disk and preserve a working restore path. Installation
-changes the hidden Apple firmware partition. Use the **PodThings OS Installer**
-from **[https://podthings.space/](https://podthings.space/)** and follow its
+changes the hidden Apple firmware partition. Use the **ModernPod OS Installer**
+from **[https://modernpod.abrendan.dev/](https://modernpod.abrendan.dev/)** and follow its
 instructions for Photo/Color. Do not select another model if Photo/Color is
 not offered. The installer is separate from this firmware repository; build
 and packaging commands do not access a device.
 
 ## Files
 
-- `firmware/podthingsos-firmware.zip`: complete firmware and resources for
-  installation by the PodThings OS Installer.
+- `firmware/modernpodos-firmware.zip`: complete firmware and resources for
+  installation by the ModernPod OS Installer.
 - `bootloader/bootloader-ipodcolor.ipod`: Photo/Color bootloader payload for
-  the PodThings OS Installer, not a Classic/Nano DFU/NOR payload.
+  the ModernPod OS Installer, not a Classic/Nano DFU/NOR payload.
   Do not use a Video loader or a generic third-party flashing tool.
-- `installer.config`: exact target `ipodcolor`, minimum bootloader 0.9.5.
+- `installer.config`: exact target `ipodcolor`, minimum bootloader 0.10.0.
 - `COPYING`: GPL license. Matching source is distributed separately; installation
   guidance and release history are in this repository.
 
-The main file `.podthingsloader/podthingsos.ipod` is firmware, not a bootloader.
+The main file `.modernpodloader/modernpodos.ipod` is firmware, not a bootloader.
 Copying it does not install or update the bootloader.
 All 12 native Photo themes are included in the complete firmware folder.
 The separate shared 320×240 theme-only ZIP is not a Photo theme update.
 
 ## Features and recovery
 
-The default cold start is PodThings OS; Hold selects Apple firmware. Selecting
-Apple or stock Rockbox as the default reverses Hold to PodThings OS recovery.
+The default cold start is ModernPod OS; Hold selects Apple firmware. Selecting
+Apple or stock Rockbox as the default reverses Hold to ModernPod OS recovery.
 Stock Rockbox is offered only when `/.rockbox` exists, and its image/resources
 remain separate. One-time reboot actions never change the saved default.
 
@@ -59,7 +59,7 @@ JOBS=3 bash scripts/rockbox-build.sh ipodcolor firmware
 JOBS=3 bash scripts/rockbox-build.sh ipodcolor bootloader
 JOBS=3 bash scripts/rockbox-build.sh ipodcolor checkwps
 JOBS=3 bash scripts/rockbox-build.sh ipodcolor simulator
-python3 scripts/package-podthings-release.py --target ipodcolor
+python3 scripts/package-modernpod-release.py --target ipodcolor
 ```
 
 These commands build or package local files only; they do not flash a device.

@@ -33,7 +33,7 @@ Custom tagnavi_user.config remains authoritative. A custom menu that removes
 the standard main/a2z/search IDs may make those shortcuts unavailable; the
 firmware reports this instead of opening an unrelated view.
 
-The standard installed navigation config now uses `/.podthingsloader/` for
+The standard installed navigation config now uses `/.modernpodloader/` for
 custom include paths as well as modernized labels. The internal parser's
 Rockbox format signature is intentionally retained for compatibility.
 

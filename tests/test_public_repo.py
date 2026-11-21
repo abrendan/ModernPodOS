@@ -23,7 +23,7 @@ class PublicRepoTests(unittest.TestCase):
             "README.md", "docs/INSTALLATION.md", "LICENSE", ".gitignore",
             ".env.example", "rockbox-firmware/apps/main.c",
             "rockbox-firmware/apps/plugins/puzzles/fonts.zip",
-            "assets/branding/podthings.svg", "tests/test_public_repo.py",
+            "assets/branding/modernpod.svg", "tests/test_public_repo.py",
         ):
             with self.subTest(name=name):
                 self.assertFalse(CHECK["forbidden"](name))

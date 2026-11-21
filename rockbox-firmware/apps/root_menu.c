@@ -73,8 +73,8 @@
 #include "language.h"
 #include "plugin.h"
 #include "disk.h"
-#ifdef PODTHINGS_OS
-#include "podthings_music.h"
+#ifdef MODERNPOD_OS
+#include "modernpod_music.h"
 #endif
 
 struct root_items {
@@ -177,7 +177,7 @@ static int browser(void* param)
         break;
 #ifdef HAVE_TAGCACHE
         case GO_TO_DBBROWSER:
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         case GO_TO_MUSIC_AZ:
         case GO_TO_MUSIC_SEARCH:
         case GO_TO_MUSIC_SHUFFLE:
@@ -271,7 +271,7 @@ static int browser(void* param)
                     }
                     else
                     {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                         /* The scan has no known total; use an honest animated
                          * indicator rather than a fabricated percentage. */
                         splash_progress(stat->processed_entries,0,
@@ -296,11 +296,11 @@ static int browser(void* param)
             last_ft_dirlevel = tc->dirlevel;
             tc->dirlevel = last_db_dirlevel;
             tc->selected_item = last_db_selection;
-#ifdef PODTHINGS_OS
-            const char *menu_id = (intptr_t)param == GO_TO_MUSIC_SHUFFLE ? "podthings_shuffle" :
+#ifdef MODERNPOD_OS
+            const char *menu_id = (intptr_t)param == GO_TO_MUSIC_SHUFFLE ? "modernpod_shuffle" :
                                  (intptr_t)param == GO_TO_MUSIC_AZ ? "a2z" :
                                  (intptr_t)param == GO_TO_MUSIC_SEARCH ? "search" : "main";
-            int root_changed = tagtree_podthings_root(tc, menu_id);
+            int root_changed = tagtree_modernpod_root(tc, menu_id);
             if (root_changed < 0)
             {
                 splash(HZ * 3, "Library view unavailable in custom database menu");
@@ -309,7 +309,7 @@ static int browser(void* param)
             if (root_changed > 0)
                 last_db_dirlevel = last_db_selection = 0;
             if ((intptr_t)param==GO_TO_MUSIC_SHUFFLE)
-                tagtree_podthings_request_shuffle();
+                tagtree_modernpod_request_shuffle();
 #endif
             push_current_activity(ACTIVITY_DATABASEBROWSER);
         break;
@@ -344,7 +344,7 @@ static int browser(void* param)
         break;
 #ifdef HAVE_TAGCACHE
         case GO_TO_DBBROWSER:
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         case GO_TO_MUSIC_AZ:
         case GO_TO_MUSIC_SEARCH:
         case GO_TO_MUSIC_SHUFFLE:
@@ -531,11 +531,11 @@ static const struct root_items items[] = {
     [GO_TO_PLAYLIST_VIEWER] = { playlist_view, NULL, &playlist_options },
     [GO_TO_SYSTEM_SCREEN] = { miscscrn, &info_menu, &system_menu },
     [GO_TO_SHORTCUTMENU] = { do_shortcut_menu, NULL, NULL },
-#ifdef PODTHINGS_OS
-    [GO_TO_MUSIC] = { podthings_music_menu, NULL, NULL },
-    [GO_TO_RECENT_ALBUMS] = { podthings_recent_albums, NULL, NULL },
-    [GO_TO_COVER_FLOW] = { podthings_coverflow, NULL, NULL },
-    [GO_TO_EXTRAS] = { podthings_extras_menu, NULL, NULL },
+#ifdef MODERNPOD_OS
+    [GO_TO_MUSIC] = { modernpod_music_menu, NULL, NULL },
+    [GO_TO_RECENT_ALBUMS] = { modernpod_recent_albums, NULL, NULL },
+    [GO_TO_COVER_FLOW] = { modernpod_coverflow, NULL, NULL },
+    [GO_TO_EXTRAS] = { modernpod_extras_menu, NULL, NULL },
     [GO_TO_MUSIC_AZ] = { browser, (void *)GO_TO_MUSIC_AZ, &tagcache_menu },
     [GO_TO_MUSIC_SEARCH] = { browser, (void *)GO_TO_MUSIC_SEARCH, &tagcache_menu },
     [GO_TO_MUSIC_SHUFFLE] = { browser, (void *)GO_TO_MUSIC_SHUFFLE, &tagcache_menu },
@@ -564,7 +564,7 @@ static char *get_wps_item_name(int selected_item, void * data,
                                char *buffer, size_t buffer_len)
 {
     (void)selected_item; (void)data; (void)buffer; (void)buffer_len;
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     return "Continue Listening";
 #endif
     if (audio_status())
@@ -590,7 +590,7 @@ MENUITEM_RETURNVALUE(playlists, ID2P(LANG_PLAYLISTS), GO_TO_PLAYLISTS_SCREEN,
                      NULL, Icon_Playlist);
 MENUITEM_RETURNVALUE(system_menu_, ID2P(LANG_SYSTEM), GO_TO_SYSTEM_SCREEN,
                      NULL, Icon_System_menu);
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 MENUITEM_RETURNVALUE(music_home, "Music", GO_TO_MUSIC, NULL, Icon_Audio);
 MENUITEM_RETURNVALUE(recent_albums_home, "Recently Played Albums",
                      GO_TO_RECENT_ALBUMS, NULL, Icon_Audio);
@@ -601,19 +601,19 @@ MENUITEM_RETURNVALUE(extras_home, "Extras", GO_TO_EXTRAS,
 #endif
 
 struct menu_item_ex root_menu_;
-#ifdef PODTHINGS_OS
-static char podthings_home_title[16]="PodThings OS";
+#ifdef MODERNPOD_OS
+static char modernpod_home_title[16]="ModernPod OS";
 #endif
 static struct menu_callback_with_desc root_menu_desc = {
         item_callback,
-#ifdef PODTHINGS_OS
-        podthings_home_title,
+#ifdef MODERNPOD_OS
+        modernpod_home_title,
 #elif defined(IPOD_VIDEO) || defined(IPOD_6G)
-        "PodThings OS",
+        "ModernPod OS",
 #else
         ID2P(LANG_ROCKBOX_TITLE),
 #endif
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         Icon_NOICON };
 #else
         Icon_Rockbox };
@@ -621,7 +621,7 @@ static struct menu_callback_with_desc root_menu_desc = {
 
 static struct menu_table menu_table[] = {
     /* Order here represents the default ordering */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     { "music", &music_home },
     { "recent_albums", &recent_albums_home },
     { "favorites", &favorites_home },
@@ -732,7 +732,7 @@ void root_menu_set_default(void* setting, void* defaultval)
     {
         root_menu__[i] = (struct menu_item_ex *)menu_table[i].item;
     }
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     /* Retain every option for customization, but keep tools off the home screen. */
     const struct menu_item_ex *home[] = {
         &wps_item, &music_home, &recent_albums_home, &favorites_home, &menu_, &extras_home
@@ -820,10 +820,10 @@ static inline int load_screen(int screen)
         push_current_activity(activity);
 
     ret_val = items[screen].function(items[screen].param);
-#ifdef PODTHINGS_OS
-    if (screen==GO_TO_MUSIC_SHUFFLE) tagtree_podthings_take_shuffle();
+#ifdef MODERNPOD_OS
+    if (screen==GO_TO_MUSIC_SHUFFLE) tagtree_modernpod_take_shuffle();
     if (screen==GO_TO_WPS)
-        ret_val=podthings_coverflow_wps_return(ret_val);
+        ret_val=modernpod_coverflow_wps_return(ret_val);
     /* Music and Extras are children of Home, not of the last screen they
      * launched. Otherwise returning from a child leaves a two-screen loop. */
     if ((screen == GO_TO_MUSIC || screen == GO_TO_EXTRAS) &&
@@ -1069,9 +1069,9 @@ void root_menu(void)
                  * button to be handled by HOST instead of rockbox */
                 ignore_back_button_stub(true);
 
-#ifdef PODTHINGS_OS
-                snprintf(podthings_home_title,sizeof(podthings_home_title),"%s",
-                         global_settings.podthings_menu_branding ? "PodThings OS" : "Home");
+#ifdef MODERNPOD_OS
+                snprintf(modernpod_home_title,sizeof(modernpod_home_title),"%s",
+                         global_settings.modernpod_menu_branding ? "ModernPod OS" : "Home");
 #endif
                 next_screen = do_menu(&root_menu_, &selected, NULL, false);
 
@@ -1082,7 +1082,7 @@ void root_menu(void)
                 break;
 #ifdef HAVE_TAGCACHE
             case GO_TO_DBBROWSER:
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
             case GO_TO_MUSIC_AZ:
             case GO_TO_MUSIC_SEARCH:
 #endif
@@ -1092,7 +1092,7 @@ void root_menu(void)
                 global_status.last_browser = previous_browser = next_screen;
                 goto load_next_screen;
                 break;
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
             case GO_TO_MUSIC_SHUFFLE:
                 /* A one-shot action is not a browser to reopen from WPS. */
                 global_status.last_browser=previous_browser=GO_TO_MUSIC;

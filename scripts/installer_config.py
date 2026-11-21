@@ -21,7 +21,7 @@ def config(kind, version, target=None):
         raise ValueError("Release versions must be numeric major.minor[.patch]")
     data = {
         "schema_version": 1,
-        "product": "PodThings OS",
+        "product": "ModernPod OS",
         "package_type": kind,
         "release_version": version,
         "installable": kind in ("device-kit", "firmware-update", "themes"),
@@ -43,13 +43,13 @@ def config(kind, version, target=None):
     if kind in ("device-kit", "firmware-update"):
         data.update(
             minimum_bootloader_version=policy[target],
-            firmware_directory=".podthingsloader",
-            firmware_file="podthingsos.ipod",
+            firmware_directory=".modernpodloader",
+            firmware_file="modernpodos.ipod",
         )
         if kind == "device-kit":
             data.update(
                 bundled_bootloader_version=version,
-                firmware_archive="firmware/podthingsos-firmware.zip",
+                firmware_archive="firmware/modernpodos-firmware.zip",
             )
     elif kind == "bundle":
         data["packages"] = [

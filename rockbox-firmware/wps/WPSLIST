@@ -67,19 +67,19 @@ ui viewport: -
 </remote>
 </theme>
 
-# PODTHINGS_OS_THEMES_BEGIN
+# MODERNPOD_OS_THEMES_BEGIN
 <theme>
-Name: podthingsos-current
-Authors: PodThings OS contributors
+Name: modernpodos-current
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-current.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-current.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-current.220x176x16.wps
-sbs.220x176x16: podthingsos-current.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-current.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-current.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-current.220x176x16.wps
+sbs.220x176x16: modernpodos-current.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: FAF8FF
 background color: 0E0B16
@@ -96,17 +96,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-blue
-Authors: PodThings OS contributors
+Name: modernpodos-blue
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-blue.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-blue.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-blue.220x176x16.wps
-sbs.220x176x16: podthingsos-blue.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-blue.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-blue.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-blue.220x176x16.wps
+sbs.220x176x16: modernpodos-blue.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: F1F7FF
 background color: 0B1424
@@ -123,17 +123,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-purple
-Authors: PodThings OS contributors
+Name: modernpodos-purple
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-purple.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-purple.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-purple.220x176x16.wps
-sbs.220x176x16: podthingsos-purple.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-purple.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-purple.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-purple.220x176x16.wps
+sbs.220x176x16: modernpodos-purple.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: FAF8FF
 background color: 160B29
@@ -150,17 +150,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-mint
-Authors: PodThings OS contributors
+Name: modernpodos-mint
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-mint.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-mint.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-mint.220x176x16.wps
-sbs.220x176x16: podthingsos-mint.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-mint.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-mint.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-mint.220x176x16.wps
+sbs.220x176x16: modernpodos-mint.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: F1FFF9
 background color: 091C19
@@ -177,17 +177,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-rose
-Authors: PodThings OS contributors
+Name: modernpodos-rose
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-rose.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-rose.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-rose.220x176x16.wps
-sbs.220x176x16: podthingsos-rose.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-rose.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-rose.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-rose.220x176x16.wps
+sbs.220x176x16: modernpodos-rose.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: FFF5FA
 background color: 24101C
@@ -204,17 +204,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-amber
-Authors: PodThings OS contributors
+Name: modernpodos-amber
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-amber.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-amber.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-amber.220x176x16.wps
-sbs.220x176x16: podthingsos-amber.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-amber.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-amber.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-amber.220x176x16.wps
+sbs.220x176x16: modernpodos-amber.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: FFF9EE
 background color: 21170B
@@ -231,17 +231,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-graphite
-Authors: PodThings OS contributors
+Name: modernpodos-graphite
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-graphite.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-graphite.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-graphite.220x176x16.wps
-sbs.220x176x16: podthingsos-graphite.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-graphite.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-graphite.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-graphite.220x176x16.wps
+sbs.220x176x16: modernpodos-graphite.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: F5F7FB
 background color: 12161C
@@ -258,17 +258,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-liquid-glass
-Authors: PodThings OS contributors
+Name: modernpodos-liquid-glass
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-liquid-glass.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-liquid-glass.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-liquid-glass.220x176x16.wps
-sbs.220x176x16: podthingsos-liquid-glass.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-liquid-glass.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-liquid-glass.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-liquid-glass.220x176x16.wps
+sbs.220x176x16: modernpodos-liquid-glass.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: F3FAFF
 background color: 0D1929
@@ -285,17 +285,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-pearl
-Authors: PodThings OS contributors
+Name: modernpodos-pearl
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-pearl.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-pearl.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-pearl.220x176x16.wps
-sbs.220x176x16: podthingsos-pearl.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-pearl.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-pearl.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-pearl.220x176x16.wps
+sbs.220x176x16: modernpodos-pearl.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: 182235
 background color: F4F5F8
@@ -312,17 +312,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-sky
-Authors: PodThings OS contributors
+Name: modernpodos-sky
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-sky.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-sky.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-sky.220x176x16.wps
-sbs.220x176x16: podthingsos-sky.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-sky.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-sky.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-sky.220x176x16.wps
+sbs.220x176x16: modernpodos-sky.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: 132840
 background color: EAF5FC
@@ -339,17 +339,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-lavender
-Authors: PodThings OS contributors
+Name: modernpodos-lavender
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-lavender.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-lavender.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-lavender.220x176x16.wps
-sbs.220x176x16: podthingsos-lavender.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-lavender.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-lavender.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-lavender.220x176x16.wps
+sbs.220x176x16: modernpodos-lavender.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: 2B2043
 background color: F4EEFC
@@ -366,17 +366,17 @@ ui viewport: -
 </theme>
 
 <theme>
-Name: podthingsos-default
-Authors: PodThings OS contributors
+Name: modernpodos-default
+Authors: ModernPod OS contributors
 WPS: yes
 SBS: yes
 <main>
-wps.320x240x(16|24|32): podthingsos-default.320x240x16.wps
-sbs.320x240x(16|24|32): podthingsos-default.320x240x16.sbs
-Font.320x240x(16|24|32): 22-PodThings-Sans.fnt
-wps.220x176x16: podthingsos-default.220x176x16.wps
-sbs.220x176x16: podthingsos-default.220x176x16.sbs
-Font.220x176x16: 16-PodThings-Sans.fnt
+wps.320x240x(16|24|32): modernpodos-default.320x240x16.wps
+sbs.320x240x(16|24|32): modernpodos-default.320x240x16.sbs
+Font.320x240x(16|24|32): 22-ModernPod-Sans.fnt
+wps.220x176x16: modernpodos-default.220x176x16.wps
+sbs.220x176x16: modernpodos-default.220x176x16.sbs
+Font.220x176x16: 16-ModernPod-Sans.fnt
 statusbar: top
 foreground color: FAF8FF
 background color: 0E0B16
@@ -391,7 +391,7 @@ backdrop: -
 ui viewport: -
 </main>
 </theme>
-# PODTHINGS_OS_THEMES_END
+# MODERNPOD_OS_THEMES_END
 
 <theme>
 Name: cabbiev2

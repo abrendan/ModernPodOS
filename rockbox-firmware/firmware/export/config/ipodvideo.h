@@ -231,9 +231,9 @@
 //#define MAX_VARIABLE_LOG_SECTOR 4096
 
 #define BOOTFILE_EXT "ipod"
-#define PODTHINGS_OS 1
-#define BOOTFILE "podthingsos." BOOTFILE_EXT
-#define BOOTDIR "/.podthingsloader"
+#define MODERNPOD_OS 1
+#define BOOTFILE "modernpodos." BOOTFILE_EXT
+#define BOOTDIR "/.modernpodloader"
 
 #define ICODE_ATTR_TREMOR_NOT_MDCT
 

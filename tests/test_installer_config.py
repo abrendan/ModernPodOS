@@ -17,11 +17,11 @@ class InstallerConfigTests(unittest.TestCase):
     def test_release_payload_excludes_docs_but_preserves_installation_and_licenses(self):
         keep = {
             "installer.config": b"metadata",
-            "firmware/podthingsos-firmware.zip": b"firmware",
+            "firmware/modernpodos-firmware.zip": b"firmware",
             "bootloader/bootloader-ipodcolor.ipod": b"bootloader",
             "COPYING": b"GPL",
             "themes/font-LICENSE.txt": b"font license",
-            ".podthingsloader/podthings-info.txt": b"runtime metadata",
+            ".modernpodloader/modernpod-info.txt": b"runtime metadata",
         }
         remove = {
             "README.md": b"guide", "NAVIGATION.MD": b"guide",
@@ -30,7 +30,7 @@ class InstallerConfigTests(unittest.TestCase):
             "source/source.tar.gz": b"source",
             "bootloader-build-info.txt": b"report",
             "diagnostic/build-info.txt": b"report",
-            ".podthingsloader/debug/podthings.map": b"linker report",
+            ".modernpodloader/debug/modernpod.map": b"linker report",
         }
         self.assertEqual(module.release_payload({**keep, **remove}), keep)
 
@@ -39,37 +39,37 @@ class InstallerConfigTests(unittest.TestCase):
             with self.subTest(target=target):
                 raw = io.BytesIO()
                 with zipfile.ZipFile(raw, "w") as archive:
-                    archive.writestr(".podthingsloader/podthingsos.ipod", b"native image")
-                    archive.writestr(".podthingsloader/README.md", b"guide")
-                    archive.writestr(".podthingsloader/docs/developer.txt", b"notes")
-                    archive.writestr(".podthingsloader/fonts/LICENSE.txt", b"license")
-                    archive.writestr(".podthingsloader/debug/podthings.map", b"report")
+                    archive.writestr(".modernpodloader/modernpodos.ipod", b"native image")
+                    archive.writestr(".modernpodloader/README.md", b"guide")
+                    archive.writestr(".modernpodloader/docs/developer.txt", b"notes")
+                    archive.writestr(".modernpodloader/fonts/LICENSE.txt", b"license")
+                    archive.writestr(".modernpodloader/debug/modernpod.map", b"report")
                 result = module.firmware_archive(raw.getvalue(), "0.9.6", target)
                 with zipfile.ZipFile(io.BytesIO(result)) as archive:
-                    self.assertEqual(archive.read(".podthingsloader/podthingsos.ipod"), b"native image")
-                    self.assertNotIn(".podthingsloader/README.md", archive.namelist())
-                    self.assertNotIn(".podthingsloader/docs/developer.txt", archive.namelist())
-                    self.assertNotIn(".podthingsloader/debug/podthings.map", archive.namelist())
+                    self.assertEqual(archive.read(".modernpodloader/modernpodos.ipod"), b"native image")
+                    self.assertNotIn(".modernpodloader/README.md", archive.namelist())
+                    self.assertNotIn(".modernpodloader/docs/developer.txt", archive.namelist())
+                    self.assertNotIn(".modernpodloader/debug/modernpod.map", archive.namelist())
                     self.assertEqual(archive.read("COPYING"),
                                      (ROOT/"rockbox-firmware/docs/COPYING").read_bytes())
-                    self.assertEqual(archive.read(".podthingsloader/fonts/LICENSE.txt"), b"license")
+                    self.assertEqual(archive.read(".modernpodloader/fonts/LICENSE.txt"), b"license")
                     for line in archive.read("SHA256SUMS").decode().splitlines():
                         digest, name = line.split("  ", 1)
                         self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), digest)
 
     def test_other_release_paths_apply_the_same_document_policy(self):
         root = ROOT / "scripts"
-        nano = (root / "package-podthings-nano.py").read_text()
+        nano = (root / "package-modernpod-nano.py").read_text()
         self.assertEqual(nano.count("write_archive("), 4)  # definition and three outputs
         self.assertEqual(nano.count("release_payload(files)"), 3)
         themes = (root / "rockbox-theme-package.sh").read_text()
-        self.assertNotIn("PODTHINGS-README.md", themes)
+        self.assertNotIn("MODERNPOD-README.md", themes)
         self.assertNotIn('cp "$root/assets/fonts/FONT-SOURCES.md"', themes)
-        combined = (root / "package-podthings-release.py").read_text()
+        combined = (root / "package-modernpod-release.py").read_text()
         self.assertIn("entries = release_payload(entries)", combined)
 
     def test_both_packagers_import_the_shared_contract(self):
-        for name in ("package-podthings-release.py", "package-podthings-nano.py"):
+        for name in ("package-modernpod-release.py", "package-modernpod-nano.py"):
             namespace = runpy.run_path(str(ROOT/"scripts"/name))
             self.assertTrue(callable(namespace["installer_metadata"]))
             self.assertTrue(callable(namespace["firmware_archive"]))
@@ -113,8 +113,8 @@ class InstallerConfigTests(unittest.TestCase):
 
     def test_wrapped_firmware_bytes_and_hashes_are_preserved(self):
         raw = io.BytesIO()
-        payload = {".podthingsloader/podthingsos.ipod": b"native firmware",
-                   ".podthingsloader/config.cfg": b"user fixture"}
+        payload = {".modernpodloader/modernpodos.ipod": b"native firmware",
+                   ".modernpodloader/config.cfg": b"user fixture"}
         with zipfile.ZipFile(raw, "w", zipfile.ZIP_DEFLATED) as z:
             for name, data in payload.items():
                 z.writestr(name, data)

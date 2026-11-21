@@ -263,7 +263,7 @@ bool cfg_string_to_int(const struct settings_list *setting, int* out, const char
 bool copy_filename_setting(char *buf, size_t buflen, const char *input,
                            const struct filename_setting *fs)
 {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     /* Legacy theme archives belong under the current resource directory.
      * Keep their .cfg resource references usable without changing formats. */
     char compatible[MAX_PATH];
@@ -616,8 +616,8 @@ static bool settings_write_config(const char* filename, int options)
 
     if (options != SETTINGS_SAVE_RESUMEINFO)
     {
-#ifdef PODTHINGS_OS
-        fdprintf(fd, "# .cfg file created by PodThings OS %s\r\n\r\n", rbversion);
+#ifdef MODERNPOD_OS
+        fdprintf(fd, "# .cfg file created by ModernPod OS %s\r\n\r\n", rbversion);
 #else
         fdprintf(fd, "# .cfg file created by rockbox %s - "
                  "http://www.rockbox.org\r\n\r\n", rbversion);
@@ -912,10 +912,10 @@ void settings_apply_videoout(int mode)
 }
 #endif
 
-#if defined(PODTHINGS_OS) && defined(IPOD_VIDEO)
-static void podthings_upgrade_video_theme(void)
+#if defined(MODERNPOD_OS) && defined(IPOD_VIDEO)
+static void modernpod_upgrade_video_theme(void)
 {
-    if (global_settings.podthings_theme_revision >= 1)
+    if (global_settings.modernpod_theme_revision >= 1)
         return;
 
     /* Only upgrade our own bundled themes, never legacy/third-party skins.
@@ -927,14 +927,14 @@ static void podthings_upgrade_video_theme(void)
     char *extension = strrchr(selected, '.');
     if (extension && !strcmp(extension, ".wps"))
         *extension = '\0';
-    if (!strcmp(selected, "podthings") || !strcmp(selected, "podthingsos"))
-        strlcpy(selected, "podthingsos-default", sizeof(selected));
-    if (strcmp(selected, "podthingsos-current") &&
-        strcmp(selected, "podthingsos-blue") &&
-        strcmp(selected, "podthingsos-purple") &&
-        strcmp(selected, "podthingsos-default"))
+    if (!strcmp(selected, "modernpod") || !strcmp(selected, "modernpodos"))
+        strlcpy(selected, "modernpodos-default", sizeof(selected));
+    if (strcmp(selected, "modernpodos-current") &&
+        strcmp(selected, "modernpodos-blue") &&
+        strcmp(selected, "modernpodos-purple") &&
+        strcmp(selected, "modernpodos-default"))
     {
-        global_settings.podthings_theme_revision = 1;
+        global_settings.modernpod_theme_revision = 1;
         return;
     }
     const char *sbs = strrchr(global_settings.sbs_file, '/');
@@ -945,21 +945,21 @@ static void podthings_upgrade_video_theme(void)
     if (extension && !strcmp(extension, ".sbs"))
         *extension = '\0';
     if (*selected_sbs && strcmp(selected_sbs, "-") &&
-        strcmp(selected_sbs, "podthings") &&
-        strcmp(selected_sbs, "podthingsos") &&
-        strcmp(selected_sbs, "podthingsos-current") &&
-        strcmp(selected_sbs, "podthingsos-blue") &&
-        strcmp(selected_sbs, "podthingsos-purple") &&
-        strcmp(selected_sbs, "podthingsos-default"))
+        strcmp(selected_sbs, "modernpod") &&
+        strcmp(selected_sbs, "modernpodos") &&
+        strcmp(selected_sbs, "modernpodos-current") &&
+        strcmp(selected_sbs, "modernpodos-blue") &&
+        strcmp(selected_sbs, "modernpodos-purple") &&
+        strcmp(selected_sbs, "modernpodos-default"))
     {
-        global_settings.podthings_theme_revision = 1;
+        global_settings.modernpod_theme_revision = 1;
         return; /* Respect deliberately mixed/custom status-bar themes. */
     }
     char path[MAX_PATH];
     snprintf(path, sizeof(path), THEME_DIR "/%s.cfg", selected);
     if (settings_load_config(path, false))
     {
-        global_settings.podthings_theme_revision = 1;
+        global_settings.modernpod_theme_revision = 1;
         settings_save();
     }
 }
@@ -1060,18 +1060,18 @@ void settings_apply(bool read_disk)
     if (read_disk)
     {
         char buf[MAX_PATH];
-#if defined(PODTHINGS_OS) && defined(IPOD_VIDEO)
-        podthings_upgrade_video_theme();
+#if defined(MODERNPOD_OS) && defined(IPOD_VIDEO)
+        modernpod_upgrade_video_theme();
 #endif
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         /* Upgrade only the old bundled font on our own bundled themes.
          * Leave custom fonts/themes and every other saved setting alone. */
         if (!strcmp(global_settings.font_file, "18-Adobe-Helvetica") &&
-            (!strcmp(global_settings.wps_file, "podthingsos-current") ||
-             !strcmp(global_settings.wps_file, "podthingsos-blue") ||
-             !strcmp(global_settings.wps_file, "podthingsos-purple") ||
-             !strcmp(global_settings.wps_file, "podthingsos-default")))
-            strlcpy(global_settings.font_file, "22-PodThings-Sans",
+            (!strcmp(global_settings.wps_file, "modernpodos-current") ||
+             !strcmp(global_settings.wps_file, "modernpodos-blue") ||
+             !strcmp(global_settings.wps_file, "modernpodos-purple") ||
+             !strcmp(global_settings.wps_file, "modernpodos-default")))
+            strlcpy(global_settings.font_file, "22-ModernPod-Sans",
                     sizeof(global_settings.font_file));
 #endif
         /* fonts need to be loaded before the WPS */

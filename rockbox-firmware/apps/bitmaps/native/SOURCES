@@ -1,19 +1,19 @@
 /* Rockbox logo */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #ifdef BOOTLOADER
 #ifdef IPOD_NANO3G
 /* Keep the diagnostic loader within its existing MOVE_AREA budget. */
-rockboxlogo.80x32x16.podthings.bmp
+rockboxlogo.80x32x16.modernpod.bmp
 #else
-rockboxlogo.160x64x16.podthings.bmp
+rockboxlogo.160x64x16.modernpod.bmp
 #endif
 #else
 #ifdef IPOD_COLOR
-rockboxlogo.220x88x16.podthings.bmp
+rockboxlogo.220x88x16.modernpod.bmp
 #else
-rockboxlogo.320x128x16.podthings.bmp
+rockboxlogo.320x128x16.modernpod.bmp
 #endif
-podthings_credits.96x100x16.bmp
+modernpod_credits.96x100x16.bmp
 #endif
 #elif (LCD_DEPTH == 1)
 #if (LCD_WIDTH == 160)

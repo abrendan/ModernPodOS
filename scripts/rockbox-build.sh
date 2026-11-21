@@ -21,7 +21,7 @@ case "$kind" in
     *) echo "Usage: $0 {ipodvideo|ipod6g|ipodnano3g|ipodcolor} {firmware|bootloader|nandcheck|checkwps|simulator}" >&2; exit 2 ;;
 esac
 
-python3 "$root/scripts/generate-podthings-logo.py"
+python3 "$root/scripts/generate-modernpod-logo.py"
 export PATH="$root/.local/rockbox-toolchain/bin:$PATH"
 if [[ "$kind" == checkwps || "$kind" == simulator ]] && command -v pkg-config >/dev/null; then
     # Nix's sdl2-compat config helper expects SDL2_PATH for its header path.
@@ -35,9 +35,9 @@ if [[ "$kind" == firmware || "$kind" == bootloader || "$kind" == nandcheck ]] &&
 fi
 
 build="$root/generated-artifacts/rockbox/$target-$kind"
-experimental="${PODTHINGS_NANO_UNVALIDATED_WRITES:-0}"
+experimental="${MODERNPOD_NANO_UNVALIDATED_WRITES:-0}"
 if [[ "$experimental" != 0 && "$experimental" != 1 ]]; then
-    echo "PODTHINGS_NANO_UNVALIDATED_WRITES must be 0 or 1" >&2; exit 2
+    echo "MODERNPOD_NANO_UNVALIDATED_WRITES must be 0 or 1" >&2; exit 2
 fi
 if [[ "$experimental" == 1 ]]; then
     [[ "$target" == ipodnano3g && ( "$kind" == firmware || "$kind" == bootloader ) ]] || {
@@ -48,15 +48,15 @@ if [[ "$experimental" == 1 ]]; then
 fi
 mkdir -p "$build"
 cd "$build"
-configure_args=(--target="$target" --type="$type" --rbdir=/.podthingsloader)
+configure_args=(--target="$target" --type="$type" --rbdir=/.modernpodloader)
 if [[ "$kind" == simulator ]]; then
     # Use SDL's host threads instead of signal-stack context switching.
     configure_args+=(--sdl-threads)
 fi
 "$root/rockbox-firmware/tools/configure" "${configure_args[@]}"
-version="${PODTHINGS_VERSION:-$(cat "$root/VERSION")}"
+version="${MODERNPOD_VERSION:-$(cat "$root/VERSION")}"
 make_args=(-j"${JOBS:-4}" VERSION="$version")
-if [[ "${PODTHINGS_STACK_USAGE:-0}" == 1 ]]; then
+if [[ "${MODERNPOD_STACK_USAGE:-0}" == 1 ]]; then
     gccopts="$(sed -n 's/^export GCCOPTS=//p' Makefile)"
     make_args+=("GCCOPTS=$gccopts -fstack-usage")
 fi
@@ -67,7 +67,7 @@ if [[ "$kind" == nandcheck ]]; then
 elif [[ "$experimental" == 1 ]]; then
     extra_defines="$(sed -n 's/^export EXTRA_DEFINES=//p' Makefile)"
     grep -q '^export TARGET=-DIPOD_NANO3G$' Makefile || { echo "Missing Nano target defines" >&2; exit 1; }
-    make_args+=("EXTRA_DEFINES=$extra_defines -DPODTHINGS_NANO_UNVALIDATED_WRITES")
+    make_args+=("EXTRA_DEFINES=$extra_defines -DMODERNPOD_NANO_UNVALIDATED_WRITES")
 fi
 # The host compiler supplied here lacks gcc-ar/gcc-ranlib. These native
 # builds are non-LTO, so the native archiver and ranlib are sufficient.
@@ -78,10 +78,10 @@ make "${make_args[@]}"
 if [[ "$kind" == firmware ]]; then
     rm -f "$build/rockbox.zip"
     make zip "${make_args[@]}"
-    python3 "$root/scripts/brand-podthings-package.py" \
-        "$build/rockbox.zip" "$build/podthingsos-firmware.zip"
+    python3 "$root/scripts/brand-modernpod-package.py" \
+        "$build/rockbox.zip" "$build/modernpodos-firmware.zip"
 elif [[ "$kind" == checkwps ]]; then
-    stage="$build/skin-check/.podthingsloader"
+    stage="$build/skin-check/.modernpodloader"
     mkdir -p "$stage"/{wps,themes,fonts,icons,backdrops}
     case "$target" in
         ipodvideo) model_define=IPOD_VIDEO ;;
@@ -91,12 +91,12 @@ elif [[ "$kind" == checkwps ]]; then
     esac
     "$root/rockbox-firmware/wps/wpsbuild.pl" \
         --root="$root/rockbox-firmware" --modelname="$target" \
-        --tempdir="$stage" --rbdir=.podthingsloader \
+        --tempdir="$stage" --rbdir=.modernpodloader \
         "$root/rockbox-firmware/wps/WPSLIST" "-D$model_define"
-    read -ra variants <<< "$(python3 -c "import runpy; print(' '.join(runpy.run_path('$root/scripts/generate-podthings-logo.py')['THEMES']))")"
+    read -ra variants <<< "$(python3 -c "import runpy; print(' '.join(runpy.run_path('$root/scripts/generate-modernpod-logo.py')['THEMES']))")"
     for variant in "${variants[@]}"; do
         for extension in wps sbs; do
-            "./checkwps.$target" "$stage/wps/podthingsos-$variant.$extension"
+            "./checkwps.$target" "$stage/wps/modernpodos-$variant.$extension"
         done
     done
 elif [[ "$kind" == simulator ]]; then

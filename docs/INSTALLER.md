@@ -1,8 +1,8 @@
 # Installer package contract
 
 This document describes the package format for installer developers.
-For end-user installation and updates, use the **PodThings OS Installer** at
-**[https://podthings.space/](https://podthings.space/)** for Video, Classic, and
+For end-user installation and updates, use the **ModernPod OS Installer** at
+**[https://modernpod.abrendan.dev/](https://modernpod.abrendan.dev/)** for Video, Classic, and
 Photo/Color. Nano 3G is not supported by that installer; see the
 [Nano-specific installation instructions](INSTALLATION.md#nano-3g-a1236).
 
@@ -16,14 +16,14 @@ Example firmware-only update:
 ```json
 {
   "schema_version": 1,
-  "product": "PodThings OS",
+  "product": "ModernPod OS",
   "package_type": "firmware-update",
-  "release_version": "0.8",
+  "release_version": "0.10.0",
   "installable": true,
   "target": "ipod6g",
-  "minimum_bootloader_version": "0.8",
-  "firmware_directory": ".podthingsloader",
-  "firmware_file": "podthingsos.ipod"
+  "minimum_bootloader_version": "0.10.0",
+  "firmware_directory": ".modernpodloader",
+  "firmware_file": "modernpodos.ipod"
 }
 ```
 
@@ -31,7 +31,7 @@ Example firmware-only update:
 
 - `device-kit`: firmware plus matching bootloader; `firmware_archive` identifies
   the nested firmware ZIP and `bundled_bootloader_version` describes its loader.
-- `firmware-update`: `.podthingsloader/` is directly at ZIP root.
+- `firmware-update`: `.modernpodloader/` is directly at ZIP root.
 - `themes`: installs theme assets only; never flashes a bootloader.
 - `bundle`: not directly installable. Select the exact model's child manifest
   using `packages[].config`, then process that model kit.
@@ -42,7 +42,7 @@ Example firmware-only update:
 Targets: `ipodvideo` = Video 5G, `ipod6g` = Classic 6G,
 `ipodnano3g` = Nano 3G A1236, `ipodcolor` = Photo/Color 4G (220×176 color LCD).
 Do not map monochrome 4G or Mini devices to `ipodcolor`. Its native image magic
-is `ipco`, model number 3, and first compatible PodThings loader is 0.9.5.
+is `ipco`, model number 3, and first compatible renamed ModernPod loader is 0.10.0.
 Photo uses the PortalPlayer disk-firmware installation path, not Classic/Nano
 NOR/DFU installation. Capacity alone is not a model identifier.
 `minimum_bootloader_version` is a version string on firmware-bearing packages.
@@ -55,10 +55,9 @@ Compare numeric version components, padded with zero: `0.10` is newer than
 `0.8`; `0.8` equals `0.8.0`. Never compare strings or decimals. Unknown, upstream,
 unverified and prerelease loader versions do not establish compatibility.
 
-The minimum for Video 5G/5.5G **0.8.3** firmware is bootloader **0.8.3**,
-including the revised awake-disk Apple handoff.
-Classic 6G and Nano 3G 0.8.3 firmware still require **0.8**. This is not
-proof that older loaders fail; their compatibility has not been verified.
+ModernPod OS **0.10.0 requires bootloader 0.10.0 on every model** because the
+resource directory and firmware filename have changed. Earlier bootloaders are
+not compatible with this installation layout. See [migration](MIGRATION.md).
 Future requirements are maintained independently of release numbers in
 `assets/installer/bootloader-requirements.json`. Do not automatically raise
 them for theme-only or compatible firmware changes.

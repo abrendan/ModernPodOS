@@ -19,7 +19,7 @@
  ****************************************************************************/
 
 #include "goban.h"
-#include "../lib/podthings_branding.h"
+#include "../lib/modernpod_branding.h"
 #include "sgf_output.h"
 #include "sgf.h"
 #include "sgf_storage.h"

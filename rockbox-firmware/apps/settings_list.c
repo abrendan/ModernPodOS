@@ -333,9 +333,9 @@ static const int backlight_fade[] = {0,100,200,300,500,1000,2000,3000,5000,10000
 static const char graphic_numeric[] = "graphic,numeric";
 
 /* Default theme settings */
-#ifdef PODTHINGS_OS
-#define DEFAULT_WPSNAME  "podthingsos-current"
-#define DEFAULT_SBSNAME  "podthingsos-current"
+#ifdef MODERNPOD_OS
+#define DEFAULT_WPSNAME  "modernpodos-current"
+#define DEFAULT_SBSNAME  "modernpodos-current"
 #define DEFAULT_BACKDROP "-"
 #define DEFAULT_LIST_SEPARATOR_HEIGHT 0
 #define DEFAULT_CURSOR_STYLE 2
@@ -364,16 +364,16 @@ static const char graphic_numeric[] = "graphic,numeric";
   #define DEFAULT_FONT_HEIGHT 8
   #define DEFAULT_FONTNAME "08-Rockfont"
 #elif LCD_HEIGHT <= 220
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
   #define DEFAULT_FONT_HEIGHT 16
-  #define DEFAULT_FONTNAME "16-PodThings-Sans"
+  #define DEFAULT_FONTNAME "16-ModernPod-Sans"
 #else
   #define DEFAULT_FONT_HEIGHT 12
 #endif
 #elif LCD_HEIGHT <= 240
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
   #define DEFAULT_FONT_HEIGHT 22
-  #define DEFAULT_FONTNAME "22-PodThings-Sans"
+  #define DEFAULT_FONTNAME "22-ModernPod-Sans"
 #else
   #define DEFAULT_FONT_HEIGHT 15
 #endif
@@ -437,7 +437,7 @@ static const char graphic_numeric[] = "graphic,numeric";
 #endif
 #endif /* HAVE_REMOTE_LCD */
 
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 #define DEFAULT_THEME_FOREGROUND LCD_RGBPACK(0xfa, 0xf8, 0xff)
 #define DEFAULT_THEME_BACKGROUND LCD_RGBPACK(0x0e, 0x0b, 0x16)
 #define DEFAULT_THEME_SELECTOR_START LCD_RGBPACK(0x7c, 0x3a, 0xed)
@@ -1265,13 +1265,13 @@ const struct settings_list settings[] = {
     /* playback */
     OFFON_SETTING(F_CB_ON_SELECT_ONLY|F_CB_ONLY_IF_CHANGED, playlist_shuffle,
                   LANG_SHUFFLE, false, "shuffle", shuffle_playlist_callback),
-#ifdef PODTHINGS_OS
-    INT_SETTING(0,podthings_theme_revision,-1,0,"podthings theme revision",
+#ifdef MODERNPOD_OS
+    INT_SETTING(0,modernpod_theme_revision,-1,0,"modernpod theme revision",
                 UNIT_INT,0,1,1,NULL,NULL,NULL),
-    OFFON_SETTING(0,podthings_menu_branding,LANG_SHOW_ICONS,true,
-                  "podthings menu branding",NULL),
-    OFFON_SETTING(0,podthings_wps_branding,LANG_SHOW_ICONS,true,
-                  "podthings now playing branding",NULL),
+    OFFON_SETTING(0,modernpod_menu_branding,LANG_SHOW_ICONS,true,
+                  "modernpod menu branding",NULL),
+    OFFON_SETTING(0,modernpod_wps_branding,LANG_SHOW_ICONS,true,
+                  "modernpod now playing branding",NULL),
 #endif
 
     CHOICE_SETTING(F_CB_ON_SELECT_ONLY|F_CB_ONLY_IF_CHANGED, repeat_mode,
@@ -1388,9 +1388,9 @@ const struct settings_list settings[] = {
     INT_SETTING(F_THEMESETTING, scrollbar_width, LANG_SCROLLBAR_WIDTH, 6,
                 "scrollbar width",UNIT_INT, 3, MAX(LCD_WIDTH/10,25), 1,
                 NULL, NULL, NULL),
-#if defined(HAVE_TOUCHSCREEN) || defined(PODTHINGS_OS)
+#if defined(HAVE_TOUCHSCREEN) || defined(MODERNPOD_OS)
     TABLE_SETTING(F_THEMESETTING|F_ALLOW_ARBITRARY_VALS, list_line_padding, DEFAULT_LIST_PADDING_LANG,
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                   8, "list padding", "auto,off", UNIT_PIXEL, list_pad_formatter,
 #else
                   -1, "list padding", "auto,off", UNIT_PIXEL, list_pad_formatter,
@@ -1943,7 +1943,7 @@ const struct settings_list settings[] = {
                  "/podcast:/podcasts", NULL, NULL),
 
     OFFON_SETTING(0, runtimedb, LANG_RUNTIMEDB_ACTIVE,
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
                   true,
 #else
                   false,

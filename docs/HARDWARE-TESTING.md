@@ -34,7 +34,7 @@ recovery or write endurance follows from this result.
 5. All three palettes, long text, CJK glyphs, and the Now Playing **iPod**
    fallback when branding is disabled.
 6. USB transfers and persistence of ordinary settings after safe eject/reboot.
-7. Video/Classic one-time Apple reboot, followed by normal PodThings OS boot.
+7. Video/Classic one-time Apple reboot, followed by normal ModernPod OS boot.
    The Nano Settings handoff is not implemented.
 
 Report exact firmware version, target, reproduction steps and a panic photo.

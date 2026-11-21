@@ -61,8 +61,8 @@
 #include "option_select.h"
 #include "playlist_viewer.h"
 #include "wps.h"
-#ifdef PODTHINGS_OS
-#include "podthings_scrub.h"
+#ifdef MODERNPOD_OS
+#include "modernpod_scrub.h"
 static volatile unsigned scrub_track_epoch;
 #endif
 #include "statusbar-skinned.h"
@@ -542,17 +542,17 @@ static void wps_lcd_activation_hook(unsigned short id, void *param)
 }
 #endif
 
-#ifdef PODTHINGS_OS
-static struct podthings_scrub wheel_scrub;
+#ifdef MODERNPOD_OS
+static struct modernpod_scrub wheel_scrub;
 static char scrub_path[MAX_PATH];
 static unsigned scrub_epoch;
 
-bool podthings_scrub_active(void) { return wheel_scrub.active; }
+bool modernpod_scrub_active(void) { return wheel_scrub.active; }
 
 static void cancel_wheel_scrub(void)
 {
     uint32_t ignored;
-    podthings_scrub_finish(&wheel_scrub,false,&ignored);
+    modernpod_scrub_finish(&wheel_scrub,false,&ignored);
     get_wps_state()->ff_rewind_count=0;
 }
 
@@ -568,16 +568,16 @@ static bool wheel_scrub_action(int *button, struct wps_state *state)
          strcmp(scrub_path,id3->path) || wheel_scrub.length!=id3->length))
         cancel_wheel_scrub();
 
-    if (*button==ACTION_WPS_PODTHINGS_SCRUB &&
+    if (*button==ACTION_WPS_MODERNPOD_SCRUB &&
         !(get_action_statuscode(NULL)&ACTION_REMOTE))
     {
         if (wheel_scrub.active)
-            seek=podthings_scrub_finish(&wheel_scrub,true,&target);
+            seek=modernpod_scrub_finish(&wheel_scrub,true,&target);
         else if (valid && !global_settings.party_mode)
         {
             scrub_epoch=scrub_track_epoch;
             strlcpy(scrub_path,id3->path,sizeof(scrub_path));
-            podthings_scrub_begin(&wheel_scrub,id3->elapsed,id3->length,now);
+            modernpod_scrub_begin(&wheel_scrub,id3->elapsed,id3->length,now);
         }
         else {
             splash(HZ,"Seeking unavailable for this track");
@@ -591,17 +591,17 @@ static bool wheel_scrub_action(int *button, struct wps_state *state)
         if ((*button==ACTION_WPS_VOLUP || *button==ACTION_WPS_VOLDOWN) &&
             !(get_action_statuscode(NULL)&ACTION_REMOTE))
         {
-            podthings_scrub_follow(&wheel_scrub,id3->elapsed);
-            podthings_scrub_move(&wheel_scrub,*button==ACTION_WPS_VOLUP?1:-1,5000,now);
+            modernpod_scrub_follow(&wheel_scrub,id3->elapsed);
+            modernpod_scrub_move(&wheel_scrub,*button==ACTION_WPS_VOLUP?1:-1,5000,now);
             *button=ACTION_NONE;
         }
         /* Release-mapped buttons first generate an unmapped press. Neither
          * that notification nor an LCD redraw is a navigation action. */
         else if (*button==ACTION_NONE || *button==ACTION_UNKNOWN ||
                  *button==ACTION_REDRAW)
-            seek=podthings_scrub_tick(&wheel_scrub,now,HZ/3,5*HZ,&target);
+            seek=modernpod_scrub_tick(&wheel_scrub,now,HZ/3,5*HZ,&target);
         else
-            seek=podthings_scrub_finish(&wheel_scrub,*button==ACTION_WPS_PLAY,&target);
+            seek=modernpod_scrub_finish(&wheel_scrub,*button==ACTION_WPS_PLAY,&target);
     }
     if (seek && valid && scrub_epoch==scrub_track_epoch &&
         !strcmp(scrub_path,id3->path))
@@ -612,7 +612,7 @@ static bool wheel_scrub_action(int *button, struct wps_state *state)
     }
     if (was_active || wheel_scrub.active || handled)
     {
-        podthings_scrub_follow(&wheel_scrub,valid?id3->elapsed:0);
+        modernpod_scrub_follow(&wheel_scrub,valid?id3->elapsed:0);
         state->ff_rewind_count=wheel_scrub.active && wheel_scrub.dirty ?
                               (int)wheel_scrub.target-(int)id3->elapsed : 0;
         if (was_active!=wheel_scrub.active) skin_request_full_update(WPS);
@@ -624,7 +624,7 @@ static bool wheel_scrub_action(int *button, struct wps_state *state)
 
 static void gwps_leave_wps(bool theme_enabled)
 {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     cancel_wheel_scrub();
 #endif
     FOR_NB_SCREENS(i)
@@ -749,8 +749,8 @@ static long do_party_mode(long action)
                 /* Note: currently all targets use ACTION_WPS_BROWSE
                  * if mapped to any of below actions this will cause problems */
 #endif
-#ifdef PODTHINGS_OS
-            case ACTION_WPS_PODTHINGS_SCRUB:
+#ifdef MODERNPOD_OS
+            case ACTION_WPS_MODERNPOD_SCRUB:
 #endif
             case ACTION_WPS_PLAY:
             case ACTION_WPS_SEEKFWD:
@@ -825,7 +825,7 @@ long gui_wps_show(void)
     ab_reset_markers();
 
     wps_state_init();
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
     cancel_wheel_scrub();
 #endif
     while ( 1 )
@@ -902,7 +902,7 @@ long gui_wps_show(void)
             button = skintouch_to_wps();
 #endif
         button = do_party_mode(button); /* block select actions in party mode */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         {
             int scrub_button=(int)button;
             if (wheel_scrub_action(&scrub_button,state)) update=true;
@@ -1223,7 +1223,7 @@ static void track_info_callback(unsigned short id, void *param)
 
     if (id == PLAYBACK_EVENT_TRACK_CHANGE || id == PLAYBACK_EVENT_CUR_TRACK_READY)
     {
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
         if (id==PLAYBACK_EVENT_TRACK_CHANGE) ++scrub_track_epoch;
 #endif
         state->id3 = ((struct track_event *)param)->id3;

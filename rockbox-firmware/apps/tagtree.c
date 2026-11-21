@@ -2045,8 +2045,8 @@ static int load_root(struct tree_context *c)
     return i;
 }
 
-#ifdef PODTHINGS_OS
-int tagtree_podthings_root(struct tree_context *c, const char *id)
+#ifdef MODERNPOD_OS
+int tagtree_modernpod_root(struct tree_context *c, const char *id)
 {
     int found = -1;
     core_pin(tagtree_handle);
@@ -2062,12 +2062,12 @@ int tagtree_podthings_root(struct tree_context *c, const char *id)
     max_history_level = 0;
     return 1;
 }
-static bool podthings_auto_shuffle;
-void tagtree_podthings_request_shuffle(void) { podthings_auto_shuffle=true; }
-bool tagtree_podthings_take_shuffle(void)
+static bool modernpod_auto_shuffle;
+void tagtree_modernpod_request_shuffle(void) { modernpod_auto_shuffle=true; }
+bool tagtree_modernpod_take_shuffle(void)
 {
-    bool pending=podthings_auto_shuffle;
-    podthings_auto_shuffle=false;
+    bool pending=modernpod_auto_shuffle;
+    modernpod_auto_shuffle=false;
     return pending;
 }
 #endif

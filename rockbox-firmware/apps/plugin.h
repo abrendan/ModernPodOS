@@ -180,11 +180,11 @@ int plugin_open(const char *plugin, const char *parameter);
  * when this happens please take the opportunity to sort in
  * any new functions "waiting" at the end of the list.
  */
-#ifdef PODTHINGS_OS
+#ifdef MODERNPOD_OS
 /* The padded-list setting changes user_settings layout. Reject plugins
- * compiled for upstream or the previous PodThings OS layout. */
+ * compiled for upstream or the previous ModernPod OS layout. */
 /* Core action IDs also define the plugins' custom-action range. */
-#define PLUGIN_API_VERSION 10290
+#define PLUGIN_API_VERSION 10291
 #else
 #define PLUGIN_API_VERSION 285
 #endif
@@ -1061,7 +1061,7 @@ struct plugin_api {
 
     /* new stuff at the end, sort into place next time
        the API gets incompatible */
-#if defined(PODTHINGS_OS) && defined(HAVE_JPEG)
+#if defined(MODERNPOD_OS) && defined(HAVE_JPEG)
     int (*clip_jpeg_fd)(int fd, int flags, unsigned long jpeg_size,
                         struct bitmap *bm, int maxsize, int format,
                         const struct custom_format *cformat);

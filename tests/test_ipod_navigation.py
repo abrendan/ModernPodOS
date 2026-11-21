@@ -15,7 +15,7 @@ def tables_for(target):
             (Path(directory) / header).touch()
         if target in ("IPOD_VIDEO", "IPOD_6G", "IPOD_NANO3G"):
             # Production configs enable this shared UI feature switch.
-            (Path(directory) / "config.h").write_text("#define PODTHINGS_OS 1\n")
+            (Path(directory) / "config.h").write_text("#define MODERNPOD_OS 1\n")
         code = subprocess.check_output(
             ["gcc", "-E", "-P", f"-D{target}", "-I", directory, str(SOURCE)],
             text=True,
